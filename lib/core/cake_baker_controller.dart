@@ -8,7 +8,6 @@ import 'package:cake_baker/core/logic/oven.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/core/repository/state_repository.dart';
-import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
@@ -320,21 +319,5 @@ class CakeBakerLogicController {
   void dispose() {
     stop();
     _lifecycleListener.dispose();
-  }
-
-  void buyUpgrade() {
-    final Upgrade upgrade = Upgrade<LinearPriceGrowthFunctionality>(
-      name: 'Faster Oven',
-      price: Decimal.one,
-      cakeTier: 1,
-      level: 0,
-      functionality: LinearPriceGrowthFunctionality(
-        initialCakeTier: 1,
-        initialPrice: Decimal.one,
-        priceIncrement: Decimal.one,
-        levelsPerPriceIncrease: 15,
-        cakeTiersForLevels: {0: 1, 35: 2},
-      ),
-    );
   }
 }
