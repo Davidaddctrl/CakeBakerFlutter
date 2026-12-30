@@ -5,14 +5,21 @@ import 'package:flutter/foundation.dart';
 
 class UpgradeShopViewmodel {
   final CakeBakerLogicController _controller;
+  final ValueNotifier<String> _currentPage = ValueNotifier("");
 
   UpgradeShopViewmodel(this._controller);
 
   ValueListenable<List<Upgrade>> get upgrades =>
       _controller.upgradeRepository.upgrades;
   ValueListenable<List<Item>> get items => _controller.itemRepository.items;
+  ValueListenable<List<String>> get pages => _controller.upgradeRepository.upgradePages;
+  late final ValueListenable<String> currentPage = _currentPage;
 
   void buyUpgrade(String upgradeId) {
     _controller.buyUpgrade(upgradeId);
+  }
+
+  void setPage(String page) {
+    _currentPage.value = page;
   }
 }

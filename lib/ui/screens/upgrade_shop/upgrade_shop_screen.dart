@@ -20,6 +20,9 @@ class UpgradeShopScreen extends StatelessWidget {
     final theme = AppThemeProvider.of(context);
     final viewmodel = context.watch<UpgradeShopViewmodel>();
     final screens = context.watch<ScreenManager>();
+    final upgrades = viewmodel.upgrades;
+    final pages = viewmodel.pages;
+    final currentPage = viewmodel.currentPage;
     return Background(
       child: Column(
         spacing: theme.spacing.large,
@@ -32,58 +35,56 @@ class UpgradeShopScreen extends StatelessWidget {
             },
           ),
           Spacer(),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: theme.spacing.medium,
-              children: [
-                ThemableButton(
-                  onPressed: () {
-                    screens.show(CakeBakerScreen.ingredientShopScreen);
-                  },
-                  buttonTheme: theme.buttons.transparent,
-                  child: ThemableImage(
-                    "ingredient_shop",
-                    width: theme.sizes.largeImageButtonWidth,
-                    fit: BoxFit.fitWidth,
-                  ),
-                ),
-                Expanded(
-                  child: NoIntrinsicHeight(
-                    child: SelectionView(
-                      options: [
-                        "Oven",
-                        "Cakes",
-                        "Customers",
-                        "Butter",
-                        "Egg",
-                        "Flour",
-                        "Sugar",
-                        "Vanilla Extract",
-                        "Baking Powder",
-                        "Cocoa Powder",
-                        "Honey Pot",
-                      ], //TODO: Replace this with the actual upgrade pages
-                      selectedOption: "Cakes",
-                      scrollSideSpace:
-                          theme.containers.primaryLargeScaled.padding.right,
-                      selectOption: (option) {},
+          ListenableBuilder(
+            listenable: Listenable.merge([pages, currentPage]),
+            builder: (context, child) {
+              if (pages.value.isNotEmpty && !pages.value.contains(currentPage.value)) {
+                viewmodel.setPage(pages.value.first);
+              }
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: theme.spacing.medium,
+                  children: [
+                    ThemableButton(
+                      onPressed: () {
+                        screens.show(CakeBakerScreen.ingredientShopScreen);
+                      },
+                      buttonTheme: theme.buttons.transparent,
+                      child: ThemableImage(
+                        "ingredient_shop",
+                        width: theme.sizes.largeImageButtonWidth,
+                        fit: BoxFit.fitWidth,
+                      ),
                     ),
-                  ),
+                    Expanded(
+                      child: NoIntrinsicHeight(
+                        child: SelectionView(
+                          options: pages.value,
+                          selectedOption: currentPage.value,
+                          scrollSideSpace:
+                          theme.containers.primaryLargeScaled.padding.right,
+                          selectOption: (option) {
+                            viewmodel.setPage(option);
+                          },
+                        ),
+                      ),
+                    ),
+                    ThemableButton(
+                      onPressed: () {
+                        screens.show(CakeBakerScreen.kitchenScreen);
+                      },
+                      buttonTheme: theme.buttons.transparent,
+                      child: ThemableImage(
+                        "oven",
+                        width: theme.sizes.largeImageButtonWidth,
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ],
                 ),
-                ThemableButton(
-                  onPressed: () {
-                    screens.show(CakeBakerScreen.kitchenScreen);
-                  },
-                  buttonTheme: theme.buttons.transparent,
-                  child: ThemableImage(
-                    "oven",
-                    width: theme.sizes.largeImageButtonWidth,
-                    fit: BoxFit.fitWidth,
-                  ),
-                ),
-              ],
-            ),
+              );
+            },
           ),
         ],
       ),
