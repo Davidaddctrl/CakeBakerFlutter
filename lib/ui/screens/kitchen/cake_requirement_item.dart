@@ -1,3 +1,4 @@
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/utils/format.dart';
 import 'package:decimal/decimal.dart';
@@ -33,18 +34,16 @@ class CakeRequirementItem extends StatelessWidget {
               ),
             ),
             if (requirementMet)
-              Image.asset(
-                "assets/images/tick.png",
+              ThemableImage(
+                "tick",
                 height: theme.sizes.recipeIconSize,
                 fit: BoxFit.fitHeight,
-                filterQuality: FilterQuality.none,
               )
             else
-              Image.asset(
-                "assets/images/cross.png",
+              ThemableImage(
+                "cross",
                 height: theme.sizes.recipeIconSize,
                 fit: BoxFit.fitHeight,
-                filterQuality: FilterQuality.none,
               ),
           ],
         ),

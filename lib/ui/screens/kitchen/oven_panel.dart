@@ -1,6 +1,7 @@
 import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/ui/components/themable_button.dart';
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/components/themable_progressbar.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,22 +47,20 @@ class OvenPanel extends StatelessWidget {
             onPressed: onBake,
             buttonTheme: theme.buttons.image,
             enabled: canBake,
-            child: Image.asset(
-              "assets/images/oven.png",
+            child: ThemableImage(
+              "oven",
               width: theme.sizes.largeImageButtonWidth,
               fit: BoxFit.fitWidth,
-              filterQuality: FilterQuality.none,
             ),
           ),
           Spacer(),
           ThemableButton(
             onPressed: onNavigateToIngredientShop,
             buttonTheme: theme.buttons.image,
-            child: Image.asset(
-              "assets/images/ingredient_shop.png",
+            child: ThemableImage(
+              "ingredient_shop",
               width: theme.sizes.largeImageButtonWidth,
               fit: BoxFit.fitWidth,
-              filterQuality: FilterQuality.none,
             ),
           ),
         ],

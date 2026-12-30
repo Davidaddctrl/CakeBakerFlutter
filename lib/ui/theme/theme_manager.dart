@@ -10,6 +10,10 @@ class ThemeManager extends ChangeNotifier {
 
   AppTheme get current => _current;
 
+  ThemeManager() {
+    loadImages(AppThemes.defaultBaseImages);
+  }
+
   void setTheme(AppTheme theme) {
     _current = theme;
     notifyListeners();
@@ -20,6 +24,8 @@ class ThemeManager extends ChangeNotifier {
     Future.wait(entries.map((entry) => entry.value.load())).then((images) {
       final Map<String, AppThemeImage> imageMap = Map.fromEntries(
         images.mapIndexed((index, image) {
+          if (image == null) return null;
+
           final entry = entries[index];
 
           return MapEntry(
@@ -29,10 +35,10 @@ class ThemeManager extends ChangeNotifier {
               filterQuality: entry.value.filterQuality,
             ),
           );
-        }),
+        }).nonNulls,
       );
 
-      setTheme(current.copyWith(imageMap: imageMap));
+      setTheme(current.copyWith(imageMap: {...current.imageMap, ...imageMap}));
     });
   }
 }

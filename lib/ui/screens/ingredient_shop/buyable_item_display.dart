@@ -1,6 +1,7 @@
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_container.dart';
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/utils/format.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,11 +23,10 @@ class BuyableItemDisplay extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: theme.spacing.medium,
         children: [
-          Image.asset(
-            ingredient.imagePath,
+          ThemableImage(
+            ingredient.imageId,
             height: theme.sizes.buyableItemHeight,
             fit: BoxFit.fitHeight,
-            filterQuality: FilterQuality.none,
           ),
           ConstrainedBox(
             constraints: BoxConstraints(minWidth: theme.sizes.priceTagMinWidth),

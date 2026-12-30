@@ -11,7 +11,7 @@ class IngredientShopViewmodel {
   ValueListenable<List<Ingredient>> get ingredients => _controller.itemRepository.ingredients;
   ValueListenable<Money> get money => _controller.itemRepository.money;
 
-  void buyIngredient(String name) {
-    _controller.buyIngredient(name);
+  void buyIngredient(String itemId) {
+    _controller.buyIngredient(itemId);
   }
 }

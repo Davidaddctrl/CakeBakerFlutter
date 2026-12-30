@@ -1,4 +1,5 @@
 import 'package:cake_baker/core/item/item.dart';
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/utils/format.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,11 +44,10 @@ class ItemAmountDisplay extends StatelessWidget {
           Container(
             height: theme.sizes.largeItemImageHeight,
             alignment: Alignment.center,
-            child: Image.asset(
-              item.imagePath,
+            child: ThemableImage(
+              item.imageId,
               height: imageHeight,
               fit: BoxFit.fitHeight,
-              filterQuality: FilterQuality.none,
             ),
           ),
           Text(

@@ -270,11 +270,11 @@ class CakeBakerLogicController {
     return true;
   }
 
-  bool buyIngredient(String name) {
+  bool buyIngredient(String itemId) {
     Ingredient? ingredient = itemRepository
         .getItems()
         .whereType<Ingredient>()
-        .firstWhereOrNull((item) => item.name == name);
+        .firstWhereOrNull((item) => item.itemId == itemId);
     if (ingredient == null) {
       return false;
     }

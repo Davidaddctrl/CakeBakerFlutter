@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 sealed class ImageThemeData {
   final ui.FilterQuality filterQuality;
-  Future<ui.Image> load();
+  Future<ui.Image?> load();
 
   ImageThemeData({required this.filterQuality});
 }
@@ -15,8 +15,13 @@ class AssetImageData extends ImageThemeData {
   AssetImageData({required this.path, required super.filterQuality});
 
   @override
-  Future<ui.Image> load() async {
-    final data = await rootBundle.load(path);
+  Future<ui.Image?> load() async {
+    final ByteData data;
+    try {
+      data = await rootBundle.load(path);
+    } catch (_) {
+      return null;
+    }
 
     return decodeImage(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
@@ -30,7 +35,7 @@ class ByteImageData extends ImageThemeData {
   ByteImageData({required this.bytes, required super.filterQuality});
 
   @override
-  Future<ui.Image> load() async {
+  Future<ui.Image?> load() async {
     return decodeImage(bytes);
   }
 }

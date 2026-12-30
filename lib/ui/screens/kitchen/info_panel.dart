@@ -1,19 +1,17 @@
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_container.dart';
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/utils/format.dart';
-import 'package:cake_baker/utils/get_asset_image_size.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 
 class InfoPanel extends StatelessWidget {
-  final Size? upgradeShopSize;
   final int customerSatisfaction;
   final Decimal currentCakeSalePrice;
 
   const InfoPanel({
     super.key,
-    required this.upgradeShopSize,
     required this.customerSatisfaction,
     required this.currentCakeSalePrice,
   });
@@ -21,14 +19,17 @@ class InfoPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = AppThemeProvider.of(context);
-    final cutOutSize = upgradeShopSize == null
-        ? Size.zero
-        : Size(
+    final upgradeShopImage = theme.getImage("upgrade_shop");
+    final upgradeShopSize = Size(
+      upgradeShopImage.image.width.toDouble(),
+      upgradeShopImage.image.height.toDouble(),
+    );
+    final cutOutSize = Size(
             theme.sizes.largeImageButtonWidth +
                 theme.spacing.medium +
                 theme.buttons.image.padding.horizontal,
-            (upgradeShopSize!.height /
-                    upgradeShopSize!.width *
+            (upgradeShopSize.height /
+                    upgradeShopSize.width *
                     theme.sizes.largeImageButtonWidth) +
                 theme.buttons.image.padding.vertical +
                 theme.spacing.medium,
@@ -69,18 +70,17 @@ class InfoPanel extends StatelessWidget {
                         textAlign: TextAlign.center,
                       ),
                       SizedBox(width: theme.spacing.large),
-                      Image.asset(
+                      ThemableImage(
                         switch (customerSatisfactionLevel) {
-                          1 => "assets/images/face_sad.png",
-                          2 => "assets/images/face_neutral_sad.png",
-                          3 => "assets/images/face_neutral.png",
-                          4 => "assets/images/face_medium.png",
-                          5 => "assets/images/face_happy.png",
+                          1 => "face_sad",
+                          2 => "face_neutral_sad",
+                          3 => "face_neutral",
+                          4 => "face_medium",
+                          5 => "face_happy",
                           int() => throw UnimplementedError(),
                         },
                         height: theme.sizes.satisfactionIconHeight,
                         fit: BoxFit.fitHeight,
-                        filterQuality: FilterQuality.none,
                       ),
                     ],
                   ),
@@ -106,11 +106,11 @@ class InfoPanel extends StatelessWidget {
             child: ThemableButton(
               onPressed: () {},
               buttonTheme: theme.buttons.image,
-              child: Image.asset(
-                "assets/images/upgrade_shop.png",
+              child: RawImage(
+                image: upgradeShopImage.image,
                 width: theme.sizes.largeImageButtonWidth,
                 fit: BoxFit.fitWidth,
-                filterQuality: FilterQuality.none,
+                filterQuality: upgradeShopImage.filterQuality,
               ),
             ),
           ),

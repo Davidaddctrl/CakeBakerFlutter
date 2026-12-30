@@ -6,7 +6,42 @@ import 'package:cake_baker/ui/theme/image/image_theme_data.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppThemes {
-  static Map<String, ImageThemeData> defaultBaseImages = {};
+  static final names = [
+    "butter",
+    "egg",
+    "flour",
+    "sugar",
+    "vanilla_extract",
+    "baking_powder",
+    "cocoa_powder",
+    "honey_pot",
+    "vanilla_cake",
+    "chocolate_cake",
+    "honey_cake",
+    "money",
+    "tick",
+    "cross",
+    "oven",
+    "upgrade_shop",
+    "ingredient_shop",
+    "face_sad",
+    "face_neutral_sad",
+    "face_neutral",
+    "face_medium",
+    "face_happy",
+  ];
+
+  static Map<String, ImageThemeData> defaultBaseImages = Map.fromEntries(
+    names.map(
+      (name) => MapEntry(
+        name,
+        AssetImageData(
+          path: "assets/images/$name.png",
+          filterQuality: FilterQuality.none,
+        ),
+      ),
+    ),
+  );
 
   static AppTheme defaultTheme = AppTheme(
     buttons: AppButtonThemes(
@@ -144,7 +179,12 @@ class AppThemes {
         contentColor: Color.fromRGBO(255, 255, 255, 1.0),
       ),
     ),
-    spacing: AppSpacing(extraLarge: 32.0, large: 16.0, mediumLarge: 12, medium: 8.0),
+    spacing: AppSpacing(
+      extraLarge: 32.0,
+      large: 16.0,
+      mediumLarge: 12,
+      medium: 8.0,
+    ),
     sizes: AppSizes(
       menuButtonWidth: 480,
       largeItemImageHeight: 96,
@@ -156,7 +196,7 @@ class AppThemes {
       priceTagMinWidth: 200,
       buyButtonWidth: 180,
       orderProgressBarWidth: 320,
-      satisfactionIconHeight: 48
+      satisfactionIconHeight: 48,
     ),
     padding: AppPadding(large: 16),
     typography: AppTypography(
@@ -199,10 +239,14 @@ class AppThemes {
         fontSize: 20.0,
         fontFamily: "VCR OSD MONO",
         height: 1.0,
-        color: Color.fromRGBO(255, 255, 255, 1.0)
+        color: Color.fromRGBO(255, 255, 255, 1.0),
       ),
     ),
-    scrollbarTheme: AppScrollbarTheme(thumbColor: Color.fromRGBO(8, 160, 69, 1.0), thickness: 24, radius: 4),
+    scrollbarTheme: AppScrollbarTheme(
+      thumbColor: Color.fromRGBO(8, 160, 69, 1.0),
+      thickness: 24,
+      radius: 4,
+    ),
     imageMap: {},
     backgroundColor: Color.fromRGBO(0, 120, 255, 1.0),
     onBackground: Color.fromRGBO(255, 255, 255, 1.0),

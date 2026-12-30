@@ -26,7 +26,7 @@ class ItemRepository {
   void setItems(List<Item> items) => this.items.value = items;
   void updateItem(Item item) => setItems(
     items.value
-        .map((thisItem) => thisItem.name == item.name ? item : thisItem)
+        .map((thisItem) => thisItem.itemId == item.itemId ? item : thisItem)
         .toList(),
   );
 
@@ -35,7 +35,7 @@ class ItemRepository {
 
     for (final item in itemsToUpdate) {
       final index = updatedItems.indexWhere(
-        (thisItem) => thisItem.name == item.name,
+        (thisItem) => thisItem.itemId == item.itemId,
       );
 
       if (index != -1) {

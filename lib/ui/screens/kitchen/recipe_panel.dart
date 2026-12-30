@@ -3,7 +3,6 @@ import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_container.dart';
 import 'package:cake_baker/ui/screens/kitchen/cake_requirement_item.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
-import 'package:cake_baker/utils/format.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';

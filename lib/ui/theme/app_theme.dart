@@ -5,6 +5,8 @@ import 'package:cake_baker/ui/theme/app_theme_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
+  static late AppThemeImage missing;
+
   final AppButtonThemes buttons;
   final AppContainerThemes containers;
   final AppSpacing spacing;
@@ -57,7 +59,11 @@ class AppTheme {
       backgroundColor: backgroundColor ?? this.backgroundColor,
       onBackground: onBackground ?? this.onBackground,
     );
-  } 
+  }
+
+  AppThemeImage getImage(String imageId) {
+    return imageMap[imageId] ?? missing;
+  }
 }
 
 class AppButtonThemes {

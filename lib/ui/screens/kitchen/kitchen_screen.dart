@@ -24,7 +24,6 @@ class KitchenScreen extends StatelessWidget {
     final ingredients = viewmodel.ingredients;
     final ovenState = viewmodel.ovenState;
     final canBake = viewmodel.canBake;
-    final upgradeShopSize = viewmodel.upgradeShopSize;
     final orders = viewmodel.orders;
     final remainingTimeUntilNextOrder = viewmodel.remainingTimeUntilNextOrder;
     final customerSatisfaction = viewmodel.customerSatisfaction;
@@ -90,13 +89,11 @@ class KitchenScreen extends StatelessWidget {
                 ),
                 ListenableBuilder(
                   listenable: Listenable.merge([
-                    upgradeShopSize,
                     customerSatisfaction,
                     currentCakeSalePrice,
                   ]),
                   builder: (context, child) {
                     return InfoPanel(
-                      upgradeShopSize: upgradeShopSize.value,
                       customerSatisfaction: customerSatisfaction.value,
                       currentCakeSalePrice: currentCakeSalePrice.value,
                     );

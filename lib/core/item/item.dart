@@ -1,14 +1,16 @@
 import 'package:decimal/decimal.dart';
 
 sealed class Item {
-  final String name;
-  final String imagePath; //TODO: In the future replace with image id and a lookup table in the theme
+  final String itemId;
+  final String name; //TODO: Eventually replace this with nameId
+  final String imageId;
   final bool useSmallImage;
   final Decimal amount;
 
   const Item({
+    required this.itemId,
     required this.name,
-    required this.imagePath,
+    required this.imageId,
     required this.useSmallImage,
     required this.amount,
   });
@@ -26,8 +28,9 @@ final class Ingredient extends Item {
   static const _undefined = Object();
 
   const Ingredient({
+    required super.itemId,
     required super.name,
-    required super.imagePath,
+    required super.imageId,
     required super.useSmallImage,
     required super.amount,
     required this.total,
@@ -40,8 +43,9 @@ final class Ingredient extends Item {
   });
 
   Ingredient copyWith({
+    String? itemId,
     String? name,
-    String? imagePath,
+    String? imageId,
     bool? useSmallImage,
     Decimal? amount,
     Decimal? total,
@@ -53,14 +57,15 @@ final class Ingredient extends Item {
     Map<int, Decimal>? cakeRequirements,
   }) {
     return Ingredient(
+      itemId: itemId ?? this.itemId,
       name: name ?? this.name,
-      imagePath: imagePath ?? this.imagePath,
+      imageId: imageId ?? this.imageId,
       useSmallImage: useSmallImage ?? this.useSmallImage,
       amount: amount ?? this.amount,
       total: total ?? this.total,
       price: price ?? this.price,
       fastPriceGrowthMultiplier:
-      identical(fastPriceGrowthMultiplier, _undefined)
+          identical(fastPriceGrowthMultiplier, _undefined)
           ? this.fastPriceGrowthMultiplier
           : fastPriceGrowthMultiplier as Decimal?,
       increaseSlope: increaseSlope ?? this.increaseSlope,
@@ -77,8 +82,9 @@ final class Cake extends Item {
   final Decimal baseSalePrice;
 
   const Cake({
+    required super.itemId,
     required super.name,
-    required super.imagePath,
+    required super.imageId,
     required super.useSmallImage,
     required super.amount,
     required this.tier,
@@ -86,43 +92,48 @@ final class Cake extends Item {
   });
 
   Cake copyWith({
+    String? itemId,
     String? name,
-    String? imagePath,
+    String? imageId,
     bool? useSmallImage,
     Decimal? amount,
     int? tier,
     Decimal? baseSalePrice,
   }) {
     return Cake(
+      itemId: itemId ?? this.itemId,
       name: name ?? this.name,
-        useSmallImage: useSmallImage ?? this.useSmallImage,
-      imagePath: imagePath ?? this.imagePath,
+      imageId: imageId ?? this.imageId,
+      useSmallImage: useSmallImage ?? this.useSmallImage,
       amount: amount ?? this.amount,
       tier: tier ?? this.tier,
-      baseSalePrice: baseSalePrice ?? this.baseSalePrice
+      baseSalePrice: baseSalePrice ?? this.baseSalePrice,
     );
   }
 }
 
 final class Money extends Item {
   const Money({
+    required super.itemId,
     required super.name,
-    required super.imagePath,
+    required super.imageId,
     required super.useSmallImage,
     required super.amount,
   });
 
   Money copyWith({
+    String? itemId,
     String? name,
-    String? imagePath,
+    String? imageId,
     bool? useSmallImage,
     Decimal? amount,
   }) {
     return Money(
-        name: name ?? this.name,
-        imagePath: imagePath ?? this.imagePath,
-        useSmallImage: useSmallImage ?? this.useSmallImage,
-        amount: amount ?? this.amount,
+      itemId: itemId ?? this.itemId,
+      name: name ?? this.name,
+      imageId: imageId ?? this.imageId,
+      useSmallImage: useSmallImage ?? this.useSmallImage,
+      amount: amount ?? this.amount,
     );
   }
 }

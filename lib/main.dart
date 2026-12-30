@@ -3,14 +3,27 @@ import 'package:cake_baker/ui/components/scaled_viewport.dart';
 import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/ui/screens/manager/screen_host.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
+import 'package:cake_baker/ui/theme/app_theme.dart';
+import 'package:cake_baker/ui/theme/app_theme_image.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
+import 'package:cake_baker/ui/theme/image/image_theme_data.dart';
 import 'package:cake_baker/ui/theme/theme_manager.dart';
 import 'package:cake_baker/viewmodels/ingredient_shop_viewmodel.dart';
 import 'package:cake_baker/viewmodels/kitchen_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-void main() async {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  AppTheme.missing = AppThemeImage(
+    filterQuality: FilterQuality.none,
+    image: (await AssetImageData(
+      path: "assets/images/missing.png",
+      filterQuality: FilterQuality.none,
+    ).load())!,
+  );
+
   runApp(
     MultiProvider(
       providers: [
@@ -19,34 +32,28 @@ void main() async {
           dispose: (_, repository) => repository.dispose(),
         ),
 
-        ChangeNotifierProvider<ScreenManager>(
-          create: (_) => ScreenManager(),
-        ),
+        ChangeNotifierProvider<ScreenManager>(create: (_) => ScreenManager()),
 
-        ChangeNotifierProvider<ThemeManager>(
-          create: (_) => ThemeManager(),
-        ),
+        ChangeNotifierProvider<ThemeManager>(create: (_) => ThemeManager()),
 
-        ProxyProvider2<StateRepository, ScreenManager,
-            CakeBakerLogicController>(
+        ProxyProvider2<
+          StateRepository,
+          ScreenManager,
+          CakeBakerLogicController
+        >(
           update: (_, repository, screens, previous) =>
-          previous ??
-              CakeBakerLogicController(
-                repository,
-                screens,
-                2
-              ),
+              previous ?? CakeBakerLogicController(repository, screens, 2),
           dispose: (_, controller) => controller.dispose(),
         ),
 
         ProxyProvider<CakeBakerLogicController, KitchenViewmodel>(
           update: (_, controller, previous) =>
-          previous ?? KitchenViewmodel(controller),
+              previous ?? KitchenViewmodel(controller),
         ),
 
         ProxyProvider<CakeBakerLogicController, IngredientShopViewmodel>(
           update: (_, controller, previous) =>
-          previous ?? IngredientShopViewmodel(controller),
+              previous ?? IngredientShopViewmodel(controller),
         ),
       ],
       child: const CakeBakerApp(),
@@ -55,7 +62,7 @@ void main() async {
 }
 
 class CakeBakerApp extends StatefulWidget {
-  const CakeBakerApp({super.key,});
+  const CakeBakerApp({super.key});
 
   @override
   State<StatefulWidget> createState() => _CakeBakerAppState();

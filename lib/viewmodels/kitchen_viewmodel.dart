@@ -3,25 +3,13 @@ import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/oven_state.dart';
-import 'package:cake_baker/utils/get_asset_image_size.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 
 class KitchenViewmodel {
   final CakeBakerLogicController _controller;
 
-  final ValueNotifier<Size?> _upgradeShopSize = ValueNotifier(null);
-  late ValueListenable<Size?> upgradeShopSize = _upgradeShopSize;
-
-  Future<void> _loadSize() async {
-    final size = await getAssetImageSize('assets/images/upgrade_shop.png');
-    _upgradeShopSize.value = size;
-  }
-
-  KitchenViewmodel(this._controller) {
-    _loadSize();
-  }
+  KitchenViewmodel(this._controller);
 
   ValueListenable<List<Item>> get items => _controller.itemRepository.items;
   ValueListenable<List<Ingredient>> get ingredients => _controller.itemRepository.ingredients;
