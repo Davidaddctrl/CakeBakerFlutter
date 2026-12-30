@@ -29,7 +29,7 @@ class UpgradeShopScreen extends StatelessWidget {
               return ItemAmountDisplayRow(items: items);
             },
           ),
-          Expanded(child: Spacer()),
+          Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
