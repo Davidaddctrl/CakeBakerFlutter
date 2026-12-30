@@ -1,3 +1,4 @@
+import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
 import 'package:decimal/decimal.dart';
 
@@ -36,5 +37,12 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
       functionality: functionality ?? this.functionality,
     );
   }
-}
 
+  Upgrade<T> applyFunctionality(CakeBakerLogicController controller) {
+    final (newFunctionality, newUpgrade) = functionality.executeFunctionality(
+      this,
+      controller,
+    );
+    return newUpgrade.copyWith(functionality: newFunctionality);
+  }
+}

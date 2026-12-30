@@ -9,11 +9,13 @@ import 'package:material_ui/material_ui.dart';
 class InfoPanel extends StatelessWidget {
   final int customerSatisfaction;
   final Decimal currentCakeSalePrice;
+  final VoidCallback onNavigateToUpgradeShop;
 
   const InfoPanel({
     super.key,
     required this.customerSatisfaction,
     required this.currentCakeSalePrice,
+    required this.onNavigateToUpgradeShop,
   });
 
   @override
@@ -104,7 +106,7 @@ class InfoPanel extends StatelessWidget {
           Align(
             alignment: Alignment.bottomRight,
             child: ThemableButton(
-              onPressed: () {},
+              onPressed: onNavigateToUpgradeShop,
               buttonTheme: theme.buttons.image,
               child: RawImage(
                 image: upgradeShopImage.image,

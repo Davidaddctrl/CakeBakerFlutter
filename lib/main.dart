@@ -10,6 +10,7 @@ import 'package:cake_baker/ui/theme/image/image_theme_data.dart';
 import 'package:cake_baker/ui/theme/theme_manager.dart';
 import 'package:cake_baker/viewmodels/ingredient_shop_viewmodel.dart';
 import 'package:cake_baker/viewmodels/kitchen_viewmodel.dart';
+import 'package:cake_baker/viewmodels/upgrade_shop_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -54,6 +55,11 @@ Future<void> main() async {
         ProxyProvider<CakeBakerLogicController, IngredientShopViewmodel>(
           update: (_, controller, previous) =>
               previous ?? IngredientShopViewmodel(controller),
+        ),
+
+        ProxyProvider<CakeBakerLogicController, UpgradeShopViewmodel>(
+          update: (_, controller, previous) =>
+              previous ?? UpgradeShopViewmodel(controller),
         ),
       ],
       child: const CakeBakerApp(),

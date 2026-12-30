@@ -8,6 +8,7 @@ import 'package:cake_baker/core/logic/oven.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/core/repository/state_repository.dart';
+import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
@@ -296,6 +297,28 @@ class CakeBakerLogicController {
 
     itemRepository.updateItem(newIngredient);
     itemRepository.updateItem(money.copyWith(amount: newMoneyAmount));
+
+    return true;
+  }
+
+  bool buyUpgrade(String upgradeId) {
+    final Upgrade? upgrade = upgradeRepository.getUpgrades().firstWhereOrNull(
+      (upgrade) => upgrade.upgradeId == upgradeId,
+    );
+    if (upgrade == null) return false;
+
+    final Cake? cake = itemRepository
+        .getItems()
+        .whereType<Cake>()
+        .firstWhereOrNull((cake) => cake.tier == upgrade.cakeTier);
+    if (cake == null || cake.amount < upgrade.price) return false;
+
+    itemRepository.updateItem(
+      cake.copyWith(amount: cake.amount - upgrade.price),
+    );
+
+    final leveledUpgrade = upgrade.copyWith(level: upgrade.level + 1);
+    upgradeRepository.updateUpgrade(leveledUpgrade.applyFunctionality(this));
 
     return true;
   }

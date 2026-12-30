@@ -96,6 +96,9 @@ class KitchenScreen extends StatelessWidget {
                     return InfoPanel(
                       customerSatisfaction: customerSatisfaction.value,
                       currentCakeSalePrice: currentCakeSalePrice.value,
+                      onNavigateToUpgradeShop: () {
+                        screens.show(CakeBakerScreen.upgradeShopScreen);
+                      },
                     );
                   },
                 ),

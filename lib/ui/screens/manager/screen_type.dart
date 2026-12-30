@@ -1,5 +1,6 @@
 enum CakeBakerScreen {
   menuScreen,
   kitchenScreen,
-  ingredientShopScreen
+  ingredientShopScreen,
+  upgradeShopScreen,
 }

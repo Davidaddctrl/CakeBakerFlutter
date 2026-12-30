@@ -64,7 +64,9 @@ class IngredientShopScreen extends StatelessWidget {
                 ),
               ),
               ThemableButton(
-                onPressed: () {},
+                onPressed: () {
+                  screens.show(CakeBakerScreen.upgradeShopScreen);
+                },
                 buttonTheme: theme.buttons.image,
                 child: ThemableImage(
                   "upgrade_shop",
