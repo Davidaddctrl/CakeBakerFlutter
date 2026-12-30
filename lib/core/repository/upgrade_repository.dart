@@ -1,0 +1,23 @@
+import 'package:cake_baker/core/upgrade/upgrade.dart';
+import 'package:material_ui/material_ui.dart';
+
+class UpgradeRepository {
+  final ValueNotifier<List<Upgrade>> upgrades = ValueNotifier([]);
+
+  List<Upgrade> getUpgrades() => upgrades.value;
+
+  void setUpgrades(List<Upgrade> upgrades) => this.upgrades.value = upgrades;
+
+  void updateUpgrade(Upgrade upgrade) => setUpgrades(
+    upgrades.value
+        .map(
+          (thisUpgrade) =>
+              thisUpgrade.upgradeId == upgrade.upgradeId ? upgrade : thisUpgrade,
+        )
+        .toList(),
+  );
+
+  void dispose() {
+    upgrades.dispose();
+  }
+}

@@ -3,6 +3,7 @@ import 'package:decimal/decimal.dart';
 
 //Order of functionality application: level, direct effect, price growth
 class Upgrade<T extends UpgradeFunctionality<T>> {
+  final String upgradeId;
   final String name;
   final Decimal price;
   final int cakeTier;
@@ -10,6 +11,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
   final T functionality;
 
   const Upgrade({
+    required this.upgradeId,
     required this.name,
     required this.price,
     required this.cakeTier,
@@ -18,6 +20,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
   });
 
   Upgrade<T> copyWith({
+    String? upgradeId,
     String? name,
     Decimal? price,
     int? cakeTier,
@@ -25,6 +28,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
     T? functionality,
   }) {
     return Upgrade(
+      upgradeId: upgradeId ?? this.upgradeId,
       name: name ?? this.name,
       price: price ?? this.price,
       cakeTier: cakeTier ?? this.cakeTier,

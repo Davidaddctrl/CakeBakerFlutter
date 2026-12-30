@@ -48,7 +48,8 @@ functions and do not touch repositories or widgets.
 
 1. Loads the fallback "missing" themed image.
 2. Creates providers via `MultiProvider`:
-   - `Provider<StateRepository>` — owns the item, oven, and order repositories.
+   - `Provider<StateRepository>` — owns the item, oven, order, and upgrade
+     repositories.
    - `ChangeNotifierProvider<ScreenManager>` — current screen navigation state.
    - `ChangeNotifierProvider<ThemeManager>` — current theme and themed images.
    - `ProxyProvider2<StateRepository, ScreenManager, CakeBakerLogicController>`
@@ -85,6 +86,9 @@ Aggregates the other repositories:
   `orders`, `newOrderTimers` (per-tier countdown before an order appears),
   `isFirstOrder`, `randomConfig`, and the derived
   `remainingTimeUntilNextOrder` (minimum pending timer).
+- `UpgradeRepository` — holds `upgrades: ValueNotifier<List<Upgrade>>` (initially
+  empty), with getters and update methods keyed by `upgradeId`. Exposed on the
+  controller as `upgradeRepository`, but not yet used by gameplay or UI.
 
 ### Reactive helper notifiers (`lib/utils/`)
 
@@ -187,10 +191,12 @@ Key concepts:
 
 ### Upgrades (`lib/core/upgrade/`)
 
-An upgrade system exists as a partially integrated domain model, not yet wired
-into the controller or UI:
+An upgrade system exists as a partially integrated domain model, with a
+repository wired into `StateRepository` and the controller but not yet connected
+to purchase actions or UI:
 
-- `Upgrade<T>` — name, price, cakeTier, level, and typed functionality.
+- `Upgrade<T>` — upgradeId, name, price, cakeTier, level, and typed
+  functionality.
 - `UpgradeFunctionality<T>` — sealed base with part files for:
   - `EffectFunctionality` — direct gameplay effects.
   - `PriceGrowthFunctionality` / `LinearPriceGrowthFunctionality` — price and
@@ -199,7 +205,10 @@ into the controller or UI:
 - `executeFunctionality` returns an updated `(functionality, Upgrade)`, with
   composition order documented as level → direct effect → price growth.
 
-`buyUpgrade` is currently not implemented; upgrade shop buttons are placeholders.
+`UpgradeRepository` (`lib/core/repository/upgrade_repository.dart`) stores
+upgrades in a list keyed by `upgradeId`. There are no default upgrades in
+`Save.dart`, `buyUpgrade` is not implemented, and upgrade shop buttons are
+placeholders.
 
 ## Persistence / Save Data
 
@@ -268,8 +277,9 @@ Theming is custom and image-based:
 ## Current Limitations and Extension Points
 
 - **No save/load or persistence** — `Save.dart` only supplies defaults.
-- **Upgrade system not integrated** — domain types exist, but there is no
-  upgrade repository, purchase flow, or upgrade shop screen.
+- **Upgrade system not integrated** — domain types and `UpgradeRepository`
+  exist, but there is no default upgrade data, purchase flow, or upgrade shop
+  screen.
 - **Fixed-tick logic** — the loop computes `dt` but passes the fixed `tickRate`
   to logic; pause/resume relies on cancelling the timer.
 - **Order IDs** are random 5-digit values and could collide.

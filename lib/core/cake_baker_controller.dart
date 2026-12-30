@@ -22,6 +22,7 @@ class CakeBakerLogicController {
   late final itemRepository = repository.itemRepository;
   late final ovenRepository = repository.ovenRepository;
   late final orderRepository = repository.orderRepository;
+  late final upgradeRepository = repository.upgradeRepository;
   final Stopwatch stopwatch = Stopwatch();
 
   Random random = Random();
