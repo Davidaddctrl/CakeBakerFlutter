@@ -1,6 +1,8 @@
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/order/order_cake_settings.dart';
 import 'package:cake_baker/core/order/random_config.dart';
+import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
+import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:decimal/decimal.dart';
 
 class Save {
@@ -219,30 +221,65 @@ class Save {
 
   static Map<int, OrderCakeConfig> orderCakeConfigs = {
     1: OrderCakeConfig(
-      allocatedTimeMax: 20, allocatedTimeMin: 15,
-      saleMaxChange: 1.01, saleMinChange: 0.99,
+      allocatedTimeMax: 20,
+      allocatedTimeMin: 15,
+      saleMaxChange: 1.01,
+      saleMinChange: 0.99,
       maxAmount: 5,
-      waitTimeMax: 16, waitTimeMin: 12,
-      maxFulfilledCustomerSatisfaction: 7, minFulfilledCustomerSatisfaction: 3,
-      maxUnfulfilledCustomerSatisfaction: -4, minUnfulfilledCustomerSatisfaction: -12,
+      waitTimeMax: 16,
+      waitTimeMin: 12,
+      maxFulfilledCustomerSatisfaction: 7,
+      minFulfilledCustomerSatisfaction: 3,
+      maxUnfulfilledCustomerSatisfaction: -4,
+      minUnfulfilledCustomerSatisfaction: -12,
     ),
     2: OrderCakeConfig(
-      allocatedTimeMax: 25, allocatedTimeMin: 15,
-      saleMaxChange: 1.25, saleMinChange: 0.95,
+      allocatedTimeMax: 25,
+      allocatedTimeMin: 15,
+      saleMaxChange: 1.25,
+      saleMinChange: 0.95,
       maxAmount: 3,
-      waitTimeMax: 20, waitTimeMin: 15,
-      maxFulfilledCustomerSatisfaction: 15, minFulfilledCustomerSatisfaction: 8,
-      maxUnfulfilledCustomerSatisfaction: -7, minUnfulfilledCustomerSatisfaction: -20,
+      waitTimeMax: 20,
+      waitTimeMin: 15,
+      maxFulfilledCustomerSatisfaction: 15,
+      minFulfilledCustomerSatisfaction: 8,
+      maxUnfulfilledCustomerSatisfaction: -7,
+      minUnfulfilledCustomerSatisfaction: -20,
     ),
     3: OrderCakeConfig(
-      allocatedTimeMax: 35, allocatedTimeMin: 25,
-      saleMaxChange: 1.35, saleMinChange: 0.91,
+      allocatedTimeMax: 35,
+      allocatedTimeMin: 25,
+      saleMaxChange: 1.35,
+      saleMinChange: 0.91,
       maxAmount: 2,
-      waitTimeMax: 30, waitTimeMin: 20,
-      maxFulfilledCustomerSatisfaction: 20, minFulfilledCustomerSatisfaction: 15,
-      maxUnfulfilledCustomerSatisfaction: -14, minUnfulfilledCustomerSatisfaction: -26,
+      waitTimeMax: 30,
+      waitTimeMin: 20,
+      maxFulfilledCustomerSatisfaction: 20,
+      minFulfilledCustomerSatisfaction: 15,
+      maxUnfulfilledCustomerSatisfaction: -14,
+      minUnfulfilledCustomerSatisfaction: -26,
     ),
   };
+
+  static List<Upgrade> upgrades = [
+    Upgrade<LinearPriceGrowthFunctionality>(
+      upgradeId: "faster_oven",
+      pageId: "Oven",
+      name: "Faster Oven",
+      imageId: "oven",
+      price: Decimal.one,
+      cakeTier: 1,
+      level: 0,
+      maxLevel: 45,
+      functionality: LinearPriceGrowthFunctionality(
+        initialCakeTier: 1,
+        initialPrice: Decimal.one,
+        priceIncrement: Decimal.one,
+        levelsPerPriceIncrease: 30,
+        cakeTiersForLevels: {35: 2},
+      ),
+    ),
+  ];
 
   static RandomConfig randomConfig = RandomConfig(
     minWeight: 0.1,
