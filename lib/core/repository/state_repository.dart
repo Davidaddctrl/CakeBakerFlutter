@@ -5,12 +5,13 @@ import 'package:cake_baker/core/repository/upgrade_repository.dart';
 
 class StateRepository {
   final ItemRepository itemRepository = ItemRepository();
+  final UpgradeRepository upgradeRepository = UpgradeRepository();
   late final OvenRepository ovenRepository = OvenRepository(
     ingredients: itemRepository.ingredients,
     items: itemRepository.items,
+    upgrades: upgradeRepository.upgrades
   );
   final OrderRepository orderRepository = OrderRepository();
-  final UpgradeRepository upgradeRepository = UpgradeRepository();
   void dispose() {
     itemRepository.dispose();
     ovenRepository.dispose();

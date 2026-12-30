@@ -8,6 +8,7 @@ import 'package:cake_baker/ui/screens/kitchen/recipe_panel.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
 import 'package:cake_baker/ui/screens/manager/screen_type.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
+import 'package:cake_baker/utils/in_seconds_double.dart';
 import 'package:cake_baker/viewmodels/kitchen_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +29,7 @@ class KitchenScreen extends StatelessWidget {
     final remainingTimeUntilNextOrder = viewmodel.remainingTimeUntilNextOrder;
     final customerSatisfaction = viewmodel.customerSatisfaction;
     final currentCakeSalePrice = viewmodel.currentCakeSalePrice;
+    final ovenBakeTime = viewmodel.ovenBakeTime;
     return Background(
       child: Column(
         spacing: theme.spacing.large,
@@ -45,12 +47,12 @@ class KitchenScreen extends StatelessWidget {
               spacing: theme.spacing.medium,
               children: [
                 ListenableBuilder(
-                  listenable: Listenable.merge([ovenState, canBake]),
+                  listenable: Listenable.merge([ovenState, canBake, ovenBakeTime]),
                   builder: (context, child) {
                     return OvenPanel(
                       ovenState: ovenState.value,
                       canBake: canBake.value,
-                      bakeTimeSeconds: 5,
+                      bakeTimeSeconds: ovenBakeTime.value.inSecondsExact,
                       ovenRunning: ovenState.value.currentlyBakingCake != null,
                       onBake: viewmodel.bake,
                       onNavigateToIngredientShop: () {

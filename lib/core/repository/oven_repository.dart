@@ -2,6 +2,7 @@ import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/logic/economy.dart';
 import 'package:cake_baker/core/logic/oven.dart';
 import 'package:cake_baker/core/oven_state.dart';
+import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/utils/combined_value_notifier.dart';
 import 'package:cake_baker/utils/derived_value_notifier.dart';
 import 'package:collection/collection.dart';
@@ -12,8 +13,13 @@ import 'package:material_ui/material_ui.dart';
 class OvenRepository {
   final ValueNotifier<List<Ingredient>> ingredients;
   final ValueNotifier<List<Item>> items;
+  final ValueNotifier<List<Upgrade>> upgrades;
 
-  OvenRepository({required this.ingredients, required this.items});
+  OvenRepository({
+    required this.ingredients,
+    required this.items,
+    required this.upgrades,
+  });
 
   final ovenState = ValueNotifier<OvenState>(
     OvenState(selectedCake: 1, ovenProgress: 0),
@@ -22,7 +28,7 @@ class OvenRepository {
   late final DerivedValueNotifier<(List<Ingredient>, OvenState), bool>
   canBakeCurrentCake = DerivedValueNotifier(
     CombinedValueNotifier<List<Ingredient>, OvenState>(ingredients, ovenState),
-        (values) {
+    (values) {
       final (ingredients, ovenState) = values;
 
       return ovenState.currentlyBakingCake == null &&
@@ -33,15 +39,21 @@ class OvenRepository {
   late final DerivedValueNotifier<(List<Item>, OvenState), Decimal>
   currentCakeSalePrice = DerivedValueNotifier(
     CombinedValueNotifier<List<Item>, OvenState>(items, ovenState),
-        (values) {
+    (values) {
       final (items, ovenState) = values;
-      final cake = items.whereType<Cake>().firstWhereOrNull((cake) => cake.tier == ovenState.selectedCake);
+      final cake = items.whereType<Cake>().firstWhereOrNull(
+        (cake) => cake.tier == ovenState.selectedCake,
+      );
 
       if (cake == null) return Decimal.zero;
 
       final ingredients = items.whereType<Ingredient>().toList();
 
-      return Economy.calculateFullCakePrice(cake.baseSalePrice, cake.tier, ingredients);
+      return Economy.calculateFullCakePrice(
+        cake.baseSalePrice,
+        cake.tier,
+        ingredients,
+      );
     },
   );
 
@@ -49,7 +61,18 @@ class OvenRepository {
 
   void updateOvenState(OvenState ovenState) => this.ovenState.value = ovenState;
 
-  final bakeTime = ValueNotifier<Duration>(Duration(seconds: 5));
+  late final bakeTime = DerivedValueNotifier<List<Upgrade>, Duration>(
+    upgrades,
+    (upgrades) {
+      final fasterOven = upgrades.firstWhereOrNull(
+        (upgrade) => upgrade.upgradeId == "faster_oven",
+      );
+      if (fasterOven == null) return Duration(seconds: 5);
+
+      return Duration(seconds: 5) -
+          Duration(milliseconds: fasterOven.level * 100);
+    },
+  );
 
   Duration getBakeTime() => bakeTime.value;
 

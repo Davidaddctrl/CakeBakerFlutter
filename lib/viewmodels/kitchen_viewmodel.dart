@@ -1,4 +1,3 @@
-
 import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
@@ -12,14 +11,23 @@ class KitchenViewmodel {
   KitchenViewmodel(this._controller);
 
   ValueListenable<List<Item>> get items => _controller.itemRepository.items;
-  ValueListenable<List<Ingredient>> get ingredients => _controller.itemRepository.ingredients;
+  ValueListenable<List<Ingredient>> get ingredients =>
+      _controller.itemRepository.ingredients;
   ValueListenable<Map<int, Cake>> get cakes => _controller.itemRepository.cakes;
-  ValueListenable<OvenState> get ovenState => _controller.ovenRepository.ovenState;
-  ValueListenable<bool> get canBake => _controller.ovenRepository.canBakeCurrentCake;
-  ValueListenable<List<CakeOrder>> get orders => _controller.orderRepository.orders;
-  ValueListenable<double?> get remainingTimeUntilNextOrder => _controller.orderRepository.remainingTimeUntilNextOrder;
-  ValueListenable<int> get customerSatisfaction => _controller.orderRepository.customerSatisfaction;
-  ValueListenable<Decimal> get currentCakeSalePrice => _controller.ovenRepository.currentCakeSalePrice;
+  ValueListenable<OvenState> get ovenState =>
+      _controller.ovenRepository.ovenState;
+  ValueListenable<bool> get canBake =>
+      _controller.ovenRepository.canBakeCurrentCake;
+  ValueListenable<List<CakeOrder>> get orders =>
+      _controller.orderRepository.orders;
+  ValueListenable<double?> get remainingTimeUntilNextOrder =>
+      _controller.orderRepository.remainingTimeUntilNextOrder;
+  ValueListenable<int> get customerSatisfaction =>
+      _controller.orderRepository.customerSatisfaction;
+  ValueListenable<Decimal> get currentCakeSalePrice =>
+      _controller.ovenRepository.currentCakeSalePrice;
+  ValueListenable<Duration> get ovenBakeTime =>
+      _controller.ovenRepository.bakeTime;
 
   void bake() {
     _controller.bakeCake();

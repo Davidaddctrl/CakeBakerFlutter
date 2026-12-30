@@ -275,8 +275,8 @@ class Save {
         initialCakeTier: 1,
         initialPrice: Decimal.one,
         priceIncrement: Decimal.one,
-        levelsPerPriceIncrease: 30,
-        cakeTiersForLevels: {35: 2},
+        levelsPerPriceIncrease: 20,
+        cakeTiersForLevels: {30: 2, 45: 3},
       ),
     ),
   ];
