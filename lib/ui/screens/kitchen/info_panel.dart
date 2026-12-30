@@ -29,11 +29,11 @@ class InfoPanel extends StatelessWidget {
     final cutOutSize = Size(
             theme.sizes.largeImageButtonWidth +
                 theme.spacing.medium +
-                theme.buttons.image.padding.horizontal,
+                theme.buttons.transparent.padding.horizontal,
             (upgradeShopSize.height /
                     upgradeShopSize.width *
                     theme.sizes.largeImageButtonWidth) +
-                theme.buttons.image.padding.vertical +
+                theme.buttons.transparent.padding.vertical +
                 theme.spacing.medium,
           );
     final customerSatisfactionLevel = (customerSatisfaction.toDouble() / 20.0)
@@ -107,7 +107,7 @@ class InfoPanel extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: ThemableButton(
               onPressed: onNavigateToUpgradeShop,
-              buttonTheme: theme.buttons.image,
+              buttonTheme: theme.buttons.transparent,
               child: RawImage(
                 image: upgradeShopImage.image,
                 width: theme.sizes.largeImageButtonWidth,

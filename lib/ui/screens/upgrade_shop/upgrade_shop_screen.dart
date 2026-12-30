@@ -1,6 +1,8 @@
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/ui/components/background.dart';
 import 'package:cake_baker/ui/components/item_amount_display_row.dart';
+import 'package:cake_baker/ui/components/no_intrinsic_height.dart';
+import 'package:cake_baker/ui/components/selection_view.dart';
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
@@ -30,32 +32,58 @@ class UpgradeShopScreen extends StatelessWidget {
             },
           ),
           Spacer(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ThemableButton(
-                onPressed: () {
-                  screens.show(CakeBakerScreen.ingredientShopScreen);
-                },
-                buttonTheme: theme.buttons.image,
-                child: ThemableImage(
-                  "ingredient_shop",
-                  width: theme.sizes.largeImageButtonWidth,
-                  fit: BoxFit.fitWidth,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: theme.spacing.medium,
+              children: [
+                ThemableButton(
+                  onPressed: () {
+                    screens.show(CakeBakerScreen.ingredientShopScreen);
+                  },
+                  buttonTheme: theme.buttons.transparent,
+                  child: ThemableImage(
+                    "ingredient_shop",
+                    width: theme.sizes.largeImageButtonWidth,
+                    fit: BoxFit.fitWidth,
+                  ),
                 ),
-              ),
-              ThemableButton(
-                onPressed: () {
-                  screens.show(CakeBakerScreen.kitchenScreen);
-                },
-                buttonTheme: theme.buttons.image,
-                child: ThemableImage(
-                  "oven",
-                  width: theme.sizes.largeImageButtonWidth,
-                  fit: BoxFit.fitWidth,
+                Expanded(
+                  child: NoIntrinsicHeight(
+                    child: SelectionView(
+                      options: [
+                        "Oven",
+                        "Cakes",
+                        "Customers",
+                        "Butter",
+                        "Egg",
+                        "Flour",
+                        "Sugar",
+                        "Vanilla Extract",
+                        "Baking Powder",
+                        "Cocoa Powder",
+                        "Honey Pot",
+                      ], //TODO: Replace this with the actual upgrade pages
+                      selectedOption: "Cakes",
+                      scrollSideSpace:
+                          theme.containers.primaryLargeScaled.padding.right,
+                      selectOption: (option) {},
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                ThemableButton(
+                  onPressed: () {
+                    screens.show(CakeBakerScreen.kitchenScreen);
+                  },
+                  buttonTheme: theme.buttons.transparent,
+                  child: ThemableImage(
+                    "oven",
+                    width: theme.sizes.largeImageButtonWidth,
+                    fit: BoxFit.fitWidth,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

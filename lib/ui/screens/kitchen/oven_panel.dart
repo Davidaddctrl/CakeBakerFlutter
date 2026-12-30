@@ -31,8 +31,8 @@ class OvenPanel extends StatelessWidget {
     return SizedBox(
       width:
           theme.sizes.largeImageButtonWidth +
-          theme.buttons.image.padding.left +
-          theme.buttons.image.padding.right,
+          theme.buttons.transparent.padding.left +
+          theme.buttons.transparent.padding.right,
       child: Column(
         spacing: theme.spacing.medium,
         children: [
@@ -45,7 +45,7 @@ class OvenPanel extends StatelessWidget {
           ),
           ThemableButton(
             onPressed: onBake,
-            buttonTheme: theme.buttons.image,
+            buttonTheme: theme.buttons.transparent,
             enabled: canBake,
             child: ThemableImage(
               "oven",
@@ -56,7 +56,7 @@ class OvenPanel extends StatelessWidget {
           Spacer(),
           ThemableButton(
             onPressed: onNavigateToIngredientShop,
-            buttonTheme: theme.buttons.image,
+            buttonTheme: theme.buttons.transparent,
             child: ThemableImage(
               "ingredient_shop",
               width: theme.sizes.largeImageButtonWidth,

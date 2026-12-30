@@ -56,7 +56,7 @@ class IngredientShopScreen extends StatelessWidget {
                 onPressed: () {
                   screens.show(CakeBakerScreen.kitchenScreen);
                 },
-                buttonTheme: theme.buttons.image,
+                buttonTheme: theme.buttons.transparent,
                 child: ThemableImage(
                   "oven",
                   width: theme.sizes.largeImageButtonWidth,
@@ -67,7 +67,7 @@ class IngredientShopScreen extends StatelessWidget {
                 onPressed: () {
                   screens.show(CakeBakerScreen.upgradeShopScreen);
                 },
-                buttonTheme: theme.buttons.image,
+                buttonTheme: theme.buttons.transparent,
                 child: ThemableImage(
                   "upgrade_shop",
                   width: theme.sizes.largeImageButtonWidth,

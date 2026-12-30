@@ -18,6 +18,7 @@ class AppTheme {
   final Map<String, AppThemeImage> imageMap;
   final Color backgroundColor;
   final Color onBackground;
+  final Color selectionViewSelectedOptionColor;
 
   const AppTheme({
     required this.buttons,
@@ -31,8 +32,9 @@ class AppTheme {
     required this.imageMap,
     required this.scrollbarTheme,
     required this.onBackground,
+    required this.selectionViewSelectedOptionColor,
   });
-  
+
   AppTheme copyWith({
     AppButtonThemes? buttons,
     AppContainerThemes? containers,
@@ -45,6 +47,7 @@ class AppTheme {
     Map<String, AppThemeImage>? imageMap,
     Color? backgroundColor,
     Color? onBackground,
+    Color? selectionViewSelectedOptionColor,
   }) {
     return AppTheme(
       buttons: buttons ?? this.buttons,
@@ -58,6 +61,9 @@ class AppTheme {
       imageMap: imageMap ?? this.imageMap,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       onBackground: onBackground ?? this.onBackground,
+      selectionViewSelectedOptionColor:
+          selectionViewSelectedOptionColor ??
+          this.selectionViewSelectedOptionColor,
     );
   }
 
@@ -70,13 +76,13 @@ class AppButtonThemes {
   final AppButtonTheme primaryLargeScaled;
   final AppButtonTheme primarySmallScaled;
   final AppButtonTheme secondarySmallScaled;
-  final AppButtonTheme image;
+  final AppButtonTheme transparent;
 
   const AppButtonThemes({
     required this.primaryLargeScaled,
     required this.primarySmallScaled,
     required this.secondarySmallScaled,
-    required this.image,
+    required this.transparent,
   });
 }
 
@@ -118,6 +124,7 @@ class AppSizes {
   final double buyButtonWidth;
   final double orderProgressBarWidth;
   final double satisfactionIconHeight;
+  final double selectionViewMinimumOptionWidth;
 
   const AppSizes({
     required this.menuButtonWidth,
@@ -130,7 +137,8 @@ class AppSizes {
     required this.priceTagMinWidth,
     required this.buyButtonWidth,
     required this.orderProgressBarWidth,
-    required this.satisfactionIconHeight
+    required this.satisfactionIconHeight,
+    required this.selectionViewMinimumOptionWidth,
   });
 }
 
@@ -162,10 +170,10 @@ class AppScrollbarTheme {
   final Color thumbColor;
   final double thickness;
   final double radius;
-  
+
   const AppScrollbarTheme({
     required this.thumbColor,
     required this.thickness,
     required this.radius,
-  }); 
+  });
 }

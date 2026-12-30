@@ -132,7 +132,7 @@ class AppThemes {
         hoveredOverlayColor: Colors.black.withValues(alpha: 0.07),
         focusedOverlayColor: Colors.black.withValues(alpha: 0.07),
       ),
-      image: AppButtonTheme(
+      transparent: AppButtonTheme(
         enabledShape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(16.0),
         ),
@@ -197,6 +197,7 @@ class AppThemes {
       buyButtonWidth: 180,
       orderProgressBarWidth: 320,
       satisfactionIconHeight: 48,
+      selectionViewMinimumOptionWidth: 360,
     ),
     padding: AppPadding(large: 16),
     typography: AppTypography(
@@ -250,5 +251,6 @@ class AppThemes {
     imageMap: {},
     backgroundColor: Color.fromRGBO(0, 120, 255, 1.0),
     onBackground: Color.fromRGBO(255, 255, 255, 1.0),
+    selectionViewSelectedOptionColor: Color.fromRGBO(8, 160, 69, 1.0)
   );
 }
