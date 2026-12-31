@@ -5,10 +5,13 @@ import 'package:cake_baker/ui/components/no_intrinsic_height.dart';
 import 'package:cake_baker/ui/components/selection_view.dart';
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_image.dart';
+import 'package:cake_baker/ui/components/themable_scrollview.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
 import 'package:cake_baker/ui/screens/manager/screen_type.dart';
+import 'package:cake_baker/ui/screens/upgrade_shop/upgrade_display.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/viewmodels/upgrade_shop_viewmodel.dart';
+import 'package:decimal/decimal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +24,7 @@ class UpgradeShopScreen extends StatelessWidget {
     final viewmodel = context.watch<UpgradeShopViewmodel>();
     final screens = context.watch<ScreenManager>();
     final upgrades = viewmodel.upgrades;
+    final cakes = viewmodel.cakes;
     final pages = viewmodel.pages;
     final currentPage = viewmodel.currentPage;
     return Background(
@@ -34,11 +38,40 @@ class UpgradeShopScreen extends StatelessWidget {
               return ItemAmountDisplayRow(items: items);
             },
           ),
-          Spacer(),
+          ListenableBuilder(
+            listenable: Listenable.merge([upgrades, cakes, currentPage]),
+            builder: (context, child) {
+              return Expanded(
+                child: ThemableScrollView(
+                  sideSpace: theme.spacing.large,
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    spacing: theme.spacing.large,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: upgrades.value
+                        .where((upgrade) => upgrade.pageId == currentPage.value)
+                        .map((upgrade) {
+                          final cake = cakes.value[upgrade.cakeTier];
+                          return UpgradeDisplay(
+                            upgrade: upgrade,
+                            cakeName: cake?.name ?? "Unknown Cake",
+                            cakeAmount: cake?.amount ?? Decimal.zero,
+                            onBuy: () {
+                              viewmodel.buyUpgrade(upgrade.upgradeId);
+                            },
+                          );
+                        })
+                        .toList(),
+                  ),
+                ),
+              );
+            },
+          ),
           ListenableBuilder(
             listenable: Listenable.merge([pages, currentPage]),
             builder: (context, child) {
-              if (pages.value.isNotEmpty && !pages.value.contains(currentPage.value)) {
+              if (pages.value.isNotEmpty &&
+                  !pages.value.contains(currentPage.value)) {
                 viewmodel.setPage(pages.value.first);
               }
               return IntrinsicHeight(
@@ -63,7 +96,7 @@ class UpgradeShopScreen extends StatelessWidget {
                           options: pages.value,
                           selectedOption: currentPage.value,
                           scrollSideSpace:
-                          theme.containers.primaryLargeScaled.padding.right,
+                              theme.containers.primaryLargeScaled.padding.right,
                           selectOption: (option) {
                             viewmodel.setPage(option);
                           },

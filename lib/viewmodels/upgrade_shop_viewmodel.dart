@@ -12,6 +12,7 @@ class UpgradeShopViewmodel {
   ValueListenable<List<Upgrade>> get upgrades =>
       _controller.upgradeRepository.upgrades;
   ValueListenable<List<Item>> get items => _controller.itemRepository.items;
+  ValueListenable<Map<int, Cake>> get cakes => _controller.itemRepository.cakes;
   ValueListenable<List<String>> get pages => _controller.upgradeRepository.upgradePages;
   late final ValueListenable<String> currentPage = _currentPage;
 
