@@ -37,7 +37,7 @@ class OrderItem extends StatelessWidget {
                 ),
                 Text("Buying For", style: theme.typography.smallBody),
                 Text(
-                  "\$${formatEng(order.salePrice * order.amount.toDecimal())}",
+                  "\$${formatEng(order.salePrice)}",
                   style: theme.typography.largeBody,
                   textAlign: TextAlign.center,
                 ),
