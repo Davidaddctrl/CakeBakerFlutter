@@ -1,5 +1,7 @@
 import 'package:cake_baker/core/cake_baker_controller.dart';
 import 'package:cake_baker/core/item/item.dart';
+import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
+import 'package:cake_baker/core/upgrade/statistic/upgrade_statistic.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:flutter/foundation.dart';
 
@@ -22,5 +24,9 @@ class UpgradeShopViewmodel {
 
   void setPage(String page) {
     _currentPage.value = page;
+  }
+
+  UpgradeStatistic calculateStatistic(Upgrade upgrade) {
+    return upgrade.functionality.calculateStatistic(upgrade, _controller);
   }
 }

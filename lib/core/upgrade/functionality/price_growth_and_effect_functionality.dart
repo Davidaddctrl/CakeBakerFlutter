@@ -32,4 +32,12 @@ class PriceGrowthAndEffectFunctionality<
       newUpgrade,
     );
   }
+
+  @override
+  UpgradeStatistic calculateStatistic(
+    Upgrade upgrade,
+    CakeBakerLogicController controller,
+  ) {
+    return effect.calculateStatistic(upgrade, controller);
+  }
 }

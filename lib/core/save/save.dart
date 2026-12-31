@@ -262,7 +262,7 @@ class Save {
   };
 
   static List<Upgrade> upgrades = [
-    Upgrade<LinearPriceGrowthFunctionality>(
+    Upgrade<PriceGrowthAndEffectFunctionality>(
       upgradeId: "faster_oven",
       pageId: "Oven",
       name: "Faster Oven",
@@ -271,13 +271,20 @@ class Save {
       cakeTier: 1,
       level: 0,
       maxLevel: 45,
-      functionality: LinearPriceGrowthFunctionality(
-        initialCakeTier: 1,
-        initialPrice: Decimal.one,
-        priceIncrement: Decimal.one,
-        levelsPerPriceIncrease: 20,
-        cakeTiersForLevels: {30: 2, 45: 3},
-      ),
+      functionality:
+          PriceGrowthAndEffectFunctionality<
+            FasterOvenFunctionality,
+            LinearPriceGrowthFunctionality
+          >(
+            effect: FasterOvenFunctionality(),
+            priceGrowth: LinearPriceGrowthFunctionality(
+              initialCakeTier: 1,
+              initialPrice: Decimal.one,
+              priceIncrement: Decimal.one,
+              levelsPerPriceIncrease: 20,
+              cakeTiersForLevels: {30: 2, 45: 3},
+            ),
+          ),
     ),
   ];
 
