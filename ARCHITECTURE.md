@@ -87,6 +87,8 @@ Aggregates the other repositories:
   - `bakeTime` — derives the oven bake duration from the `faster_oven` upgrade
     level (5 seconds minus 100 ms per level, defaulting to 5 seconds when the
     upgrade is absent).
+  - `autoOvenEnabled` — a separate `ValueNotifier<bool>` tracking whether
+    Auto Oven is unlocked, updated when its upgrade functionality executes.
 - `OrderRepository` — holds `customerSatisfaction`, `orderCakeConfigs`,
   `orders`, `newOrderTimers` (per-tier countdown before an order appears),
   `isFirstOrder`, `randomConfig`, and the derived
@@ -118,13 +120,15 @@ getter/setter methods (used by the controller).
 - `update(dt)` runs, in order:
   1. `tickOven()` — advances baking progress; on completion adds one cake of
      the baked tier to inventory.
-  2. `tickOrderCreationTimers()` — for cakes that exist in inventory and have
+  2. `tickAutoOven()` — when the `auto_oven` upgrade is purchased and the oven
+     is idle, starts baking the selected cake if its ingredients are available.
+  3. `tickOrderCreationTimers()` — for cakes that exist in inventory and have
      no pending order timer, probabilistically selects a tier and creates a
      wait-time timer (first order has zero wait).
-  3. `tickOrderCreate()` — decrements pending timers; when a timer expires,
+  4. `tickOrderCreate()` — decrements pending timers; when a timer expires,
      generates a `CakeOrder` and adds it to `orders`.
-  4. `tickOrderCreationTimers()` — runs again after order creation.
-  5. `tickOrderTimer()` — decrements all active orders' remaining time; expired
+  5. `tickOrderCreationTimers()` — runs again after order creation.
+  6. `tickOrderTimer()` — decrements all active orders' remaining time; expired
      orders are removed and reduce customer satisfaction.
 
 ### Player Actions on the Controller
@@ -213,7 +217,7 @@ The upgrade system is integrated across domain, repository, controller, and UI:
   executes the functionality and returns the updated upgrade.
 - `UpgradeFunctionality<T>` — sealed base with part files for:
   - `EffectFunctionality` — direct gameplay effects (currently
-    `FasterOvenFunctionality`).
+    `FasterOvenFunctionality` and `AutoOvenFunctionality`).
   - `PriceGrowthFunctionality` / `LinearPriceGrowthFunctionality` — price and
     tier progression formulas (`initialCakeTier`, `initialPrice`,
     `priceIncrement`, `levelsPerPriceIncrease`, `cakeTiersForLevels`).
@@ -228,8 +232,12 @@ The upgrade system is integrated across domain, repository, controller, and UI:
 
 `Save.upgrades` currently defines `faster_oven` on the `"Oven"` page: level 0,
 max level 45, paid in tier-1 cakes initially, with price growth every 20 levels
-and tier changes at levels 30 and 45. `OvenRepository.bakeTime` listens to the
-upgrade list and responds to its level.
+and tier changes at levels 30 and 45. It also defines `auto_oven` on the same
+page as a one-time unlock (max level 1) that automatically bakes the selected
+cake whenever the oven is idle and the ingredients are available.
+`OvenRepository.bakeTime` listens to the upgrade list and responds to the
+`faster_oven` level, while `AutoOvenFunctionality` updates the repository's
+`autoOvenEnabled` notifier when purchased.
 
 ## Persistence / Save Data
 
@@ -238,7 +246,8 @@ data:
 
 - `defaultItems` — starting ingredient/cake/money definitions (note the initial
   money amount is very large, intended for development/testing).
-- `upgrades` — default upgrade definitions (currently `faster_oven`).
+- `upgrades` — default upgrade definitions (currently `faster_oven` and
+  `auto_oven`).
 - `orderCakeConfigs` — tuning for tiers 1–3.
 - `randomConfig` — global random weight settings.
 

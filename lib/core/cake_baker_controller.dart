@@ -8,6 +8,7 @@ import 'package:cake_baker/core/logic/oven.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/core/repository/state_repository.dart';
+import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
 import 'package:collection/collection.dart';
@@ -71,6 +72,7 @@ class CakeBakerLogicController {
 
   void update(double dt) {
     tickOven();
+    tickAutoOven();
     tickOrderCreationTimers();
     tickOrderCreate();
     tickOrderCreationTimers();
@@ -96,6 +98,19 @@ class CakeBakerLogicController {
         cake.copyWith(amount: cake.amount + Decimal.one),
       );
     }
+  }
+
+  void tickAutoOven() {
+    if (ovenRepository.getOvenState().currentlyBakingCake != null) return;
+    final autoOven = upgradeRepository
+        .getUpgrades()
+        .firstWhereOrNull((upgrade) => upgrade.upgradeId == "auto_oven");
+    if (autoOven?.level != 1) return;
+    final functionality = autoOven?.functionality is AutoOvenFunctionality ? (autoOven?.functionality as AutoOvenFunctionality?) : null;
+    final enabled = functionality?.enabled ?? false;
+    if (!enabled) return;
+
+    bakeCake();
   }
 
   void tickOrderCreationTimers() {

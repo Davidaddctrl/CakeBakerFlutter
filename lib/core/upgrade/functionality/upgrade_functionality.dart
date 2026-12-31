@@ -8,6 +8,7 @@ part "price_growth_functionality.dart";
 part "price_growth_and_effect_functionality.dart";
 part "linear_price_growth_functionality.dart";
 part "faster_oven_functionality.dart";
+part "auto_oven_functionality.dart";
 
 sealed class UpgradeFunctionality<T extends UpgradeFunctionality<T>> {
   const UpgradeFunctionality();

@@ -18,6 +18,18 @@ class NoStatistic extends UpgradeStatistic {
   }
 }
 
+class LockedUnlockedStatistic extends UpgradeStatistic {
+  @override
+  final String label;
+
+  const LockedUnlockedStatistic({required this.label});
+
+  @override
+  String getChange(AppTheme theme, bool maxLevel) {
+    return maxLevel ? "Unlocked" : "Locked -> Unlocked";
+  }
+}
+
 class BakeTimeStatistic extends UpgradeStatistic {
   @override
   final String label = "Bake Time";

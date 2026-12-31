@@ -286,6 +286,17 @@ class Save {
             ),
           ),
     ),
+    Upgrade<AutoOvenFunctionality>(
+      upgradeId: "auto_oven",
+      pageId: "Oven",
+      name: "Auto Oven",
+      imageId: "oven",
+      price: Decimal.fromInt(3),
+      cakeTier: 1,
+      level: 0,
+      maxLevel: 1,
+      functionality: AutoOvenFunctionality(enabled: true),
+    ),
   ];
 
   static RandomConfig randomConfig = RandomConfig(
