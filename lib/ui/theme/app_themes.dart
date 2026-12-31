@@ -3,6 +3,7 @@ import 'package:cake_baker/ui/theme/app_container_theme.dart';
 import 'package:cake_baker/ui/theme/app_progressbar_theme.dart';
 import 'package:cake_baker/ui/theme/app_theme.dart';
 import 'package:cake_baker/ui/theme/image/image_theme_data.dart';
+import 'package:cake_baker/ui/theme/app_switch_button_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppThemes {
@@ -242,6 +243,30 @@ class AppThemes {
         height: 1.0,
         color: Color.fromRGBO(255, 255, 255, 1.0),
       ),
+    ),
+    switchButtonTheme: AppSwitchButtonTheme(
+      height: 48.0,
+      enabledShape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(4.0)),
+        side: BorderSide(color: Color.fromRGBO(0, 0, 0, 1.0), width: 8.0),
+      ),
+      disabledShape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(4.0)),
+        side: BorderSide(color: Color.fromRGBO(0, 0, 0, 1.0), width: 8.0),
+      ),
+      containerColor: Color.fromRGBO(0, 0, 0, 1.0),
+      disabledContainerColor: Color.fromRGBO(0, 0, 0, 1.0),
+      offSelectedContainerColor: Color.fromRGBO(255, 0, 0, 1.0),
+      offUnselectedContainerColor: Color.fromRGBO(255, 0, 0, 0.3),
+      offSelectedTextColor: Color.fromRGBO(255, 255, 255, 1.0),
+      offUnselectedTextColor: Color.fromRGBO(255, 255, 255, 0.3),
+      onSelectedContainerColor: Color.fromRGBO(58, 158, 0, 1.0),
+      onUnselectedContainerColor: Color.fromRGBO(58, 158, 0, 0.3),
+      onSelectedTextColor: Color.fromRGBO(255, 255, 255, 1.0),
+      onUnselectedTextColor: Color.fromRGBO(255, 255, 255, 0.3),
+      pressedOverlayColor: Colors.black.withValues(alpha: 0.1),
+      hoveredOverlayColor: Colors.black.withValues(alpha: 0.07),
+      focusedOverlayColor: Colors.black.withValues(alpha: 0.07),
     ),
     scrollbarTheme: AppScrollbarTheme(
       thumbColor: Color.fromRGBO(8, 160, 69, 1.0),

@@ -2,6 +2,7 @@ import 'package:cake_baker/ui/theme/app_button_theme.dart';
 import 'package:cake_baker/ui/theme/app_container_theme.dart';
 import 'package:cake_baker/ui/theme/app_progressbar_theme.dart';
 import 'package:cake_baker/ui/theme/app_theme_image.dart';
+import 'package:cake_baker/ui/theme/app_switch_button_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
@@ -14,6 +15,7 @@ class AppTheme {
   final AppPadding padding;
   final AppTypography typography;
   final AppProgressbarTheme progressbarTheme;
+  final AppSwitchButtonTheme switchButtonTheme;
   final AppScrollbarTheme scrollbarTheme;
   final Map<String, AppThemeImage> imageMap;
   final Color backgroundColor;
@@ -28,6 +30,7 @@ class AppTheme {
     required this.padding,
     required this.typography,
     required this.progressbarTheme,
+    required this.switchButtonTheme,
     required this.backgroundColor,
     required this.imageMap,
     required this.scrollbarTheme,
@@ -43,6 +46,7 @@ class AppTheme {
     AppPadding? padding,
     AppTypography? typography,
     AppProgressbarTheme? progressbarTheme,
+    AppSwitchButtonTheme? switchButtonTheme,
     AppScrollbarTheme? scrollbarTheme,
     Map<String, AppThemeImage>? imageMap,
     Color? backgroundColor,
@@ -57,6 +61,7 @@ class AppTheme {
       padding: padding ?? this.padding,
       typography: typography ?? this.typography,
       progressbarTheme: progressbarTheme ?? this.progressbarTheme,
+      switchButtonTheme: switchButtonTheme ?? this.switchButtonTheme,
       scrollbarTheme: scrollbarTheme ?? this.scrollbarTheme,
       imageMap: imageMap ?? this.imageMap,
       backgroundColor: backgroundColor ?? this.backgroundColor,
