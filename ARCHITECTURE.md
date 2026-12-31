@@ -56,6 +56,7 @@ functions and do not touch repositories or widgets.
      — the central game controller; constructed once with `decimalScale = 2`.
    - `ProxyProvider<CakeBakerLogicController, KitchenViewmodel>`
    - `ProxyProvider<CakeBakerLogicController, IngredientShopViewmodel>`
+   - `ProxyProvider<CakeBakerLogicController, UpgradeShopViewmodel>`
 3. Renders `CakeBakerApp`, which wraps `MaterialApp` (home: `ScreenHost`) in
    `ScaledViewport` and `AppThemeProvider`.
 
@@ -76,19 +77,25 @@ Aggregates the other repositories:
   - `money` — the single `Money` item.
   - `cakes` — `Map<int, Cake>` keyed by cake tier.
   - `ingredients` — list of all `Ingredient` items.
-- `OvenRepository` — depends on item repo's `items` and `ingredients` notifiers.
-  Holds `ovenState`, `bakeTime`, and derived notifiers:
+- `OvenRepository` — depends on item repo's `items` and `ingredients` notifiers
+  plus the upgrade repo's `upgrades` notifier. Holds `ovenState` and derived
+  notifiers:
   - `canBakeCurrentCake` — combines ingredients + oven state, checks whether
     the selected cake's requirements are met and the oven is idle.
   - `currentCakeSalePrice` — combines items + oven state, computes the sale
     price for the currently selected cake.
+  - `bakeTime` — derives the oven bake duration from the `faster_oven` upgrade
+    level (5 seconds minus 100 ms per level, defaulting to 5 seconds when the
+    upgrade is absent).
 - `OrderRepository` — holds `customerSatisfaction`, `orderCakeConfigs`,
   `orders`, `newOrderTimers` (per-tier countdown before an order appears),
   `isFirstOrder`, `randomConfig`, and the derived
   `remainingTimeUntilNextOrder` (minimum pending timer).
-- `UpgradeRepository` — holds `upgrades: ValueNotifier<List<Upgrade>>` (initially
-  empty), with getters and update methods keyed by `upgradeId`. Exposed on the
-  controller as `upgradeRepository`, but not yet used by gameplay or UI.
+- `UpgradeRepository` — holds `upgrades: ValueNotifier<List<Upgrade>>`, seeded
+  from `Save.upgrades`, with getters and update methods keyed by `upgradeId`.
+  Also exposes a derived `upgradePages` notifier containing the unique
+  `pageId`s of the current upgrades, used to build the upgrade shop's page
+  selector.
 
 ### Reactive helper notifiers (`lib/utils/`)
 
@@ -129,11 +136,18 @@ getter/setter methods (used by the controller).
 - `setSelectedCake(tier)` — clamps selection to available cake tiers.
 - `fulfillOrder(order)` — checks inventory, removes the order, deducts cakes,
   adds money, and updates customer satisfaction.
+- `buyUpgrade(upgradeId)` — rejects unknown upgrades and upgrades already at
+  `maxLevel`; checks that the cake at the upgrade's `cakeTier` covers its price,
+  spends that cake, increments the level, applies the upgrade functionality,
+  and writes the updated upgrade back to `UpgradeRepository`.
 
 Viewmodels expose these as simple methods for their screens:
 `KitchenViewmodel` (`bake`, `setSelectedCake`, `fulfillOrder`, plus getters for
-items, cakes, ingredients, oven state, orders, satisfaction, sale price) and
-`IngredientShopViewmodel` (`buyIngredient`, items, ingredients, money).
+items, cakes, ingredients, oven state, oven bake time, orders, satisfaction,
+sale price), `IngredientShopViewmodel` (`buyIngredient`, items, ingredients,
+money), and `UpgradeShopViewmodel` (`buyUpgrade`, `setPage`,
+`calculateStatistic`, plus getters for upgrades, items, cakes, pages, and the
+current page).
 
 ## Domain Model
 
@@ -191,32 +205,40 @@ Key concepts:
 
 ### Upgrades (`lib/core/upgrade/`)
 
-An upgrade system exists as a partially integrated domain model, with a
-repository wired into `StateRepository` and the controller but not yet connected
-to purchase actions or UI:
+The upgrade system is integrated across domain, repository, controller, and UI:
 
-- `Upgrade<T>` — upgradeId, name, price, cakeTier, level, and typed
-  functionality.
+- `Upgrade<T>` — `upgradeId`, `pageId` (upgrade shop category), `name`,
+  `imageId`, `price` (paid in cakes of `cakeTier`), `cakeTier`, `level`,
+  nullable `maxLevel`, and typed `functionality`. `applyFunctionality(controller)`
+  executes the functionality and returns the updated upgrade.
 - `UpgradeFunctionality<T>` — sealed base with part files for:
-  - `EffectFunctionality` — direct gameplay effects.
+  - `EffectFunctionality` — direct gameplay effects (currently
+    `FasterOvenFunctionality`).
   - `PriceGrowthFunctionality` / `LinearPriceGrowthFunctionality` — price and
-    tier progression formulas.
+    tier progression formulas (`initialCakeTier`, `initialPrice`,
+    `priceIncrement`, `levelsPerPriceIncrease`, `cakeTiersForLevels`).
   - `PriceGrowthAndEffectFunctionality` — composition of effect + price growth.
 - `executeFunctionality` returns an updated `(functionality, Upgrade)`, with
   composition order documented as level → direct effect → price growth.
+- `calculateStatistic` / `UpgradeStatistic` (`statistic/upgrade_statistic.dart`)
+  describe the stat change shown in the shop: `NoStatistic` (blank) and
+  `BakeTimeStatistic` (`oldTime` → `newTime`, or just the current time when
+  maxed). `FasterOvenFunctionality` computes its bake-time stat from the level;
+  `PriceGrowthAndEffectFunctionality` delegates statistics to its effect.
 
-`UpgradeRepository` (`lib/core/repository/upgrade_repository.dart`) stores
-upgrades in a list keyed by `upgradeId`. There are no default upgrades in
-`Save.dart`, `buyUpgrade` is not implemented, and upgrade shop buttons are
-placeholders.
+`Save.upgrades` currently defines `faster_oven` on the `"Oven"` page: level 0,
+max level 45, paid in tier-1 cakes initially, with price growth every 20 levels
+and tier changes at levels 30 and 45. `OvenRepository.bakeTime` listens to the
+upgrade list and responds to its level.
 
 ## Persistence / Save Data
 
-There is no real persistence yet. `lib/core/save/Save.dart` holds static default
+There is no real persistence yet. `lib/core/save/save.dart` holds static default
 data:
 
 - `defaultItems` — starting ingredient/cake/money definitions (note the initial
   money amount is very large, intended for development/testing).
+- `upgrades` — default upgrade definitions (currently `faster_oven`).
 - `orderCakeConfigs` — tuning for tiers 1–3.
 - `randomConfig` — global random weight settings.
 
@@ -227,19 +249,33 @@ Repositories initialize their notifiers from these defaults at startup.
 ### Screens and navigation
 
 `ScreenManager` is a `ChangeNotifier` holding the current `CakeBakerScreen`
-enum (`menuScreen`, `kitchenScreen`, `ingredientShopScreen`), initially
-`kitchenScreen`. `ScreenHost` watches the controller's screen manager and
-switches between `MenuScreen`, `KitchenScreen`, and `IngredientShopScreen`.
+enum (`menuScreen`, `kitchenScreen`, `ingredientShopScreen`,
+`upgradeShopScreen`), currently defaulting to `upgradeShopScreen` for
+development. `ScreenHost` watches the controller's screen manager and switches
+between `MenuScreen`, `KitchenScreen`, `IngredientShopScreen`, and
+`UpgradeShopScreen`.
 
 - **`KitchenScreen`** — layout with top item inventory row and four panels:
-  - `OvenPanel` — bake progress, bake button, navigation to ingredient shop.
+  - `OvenPanel` — bake progress (using the upgrade-derived bake time), bake
+    button, navigation to ingredient shop.
   - `RecipePanel` — recipe requirements and selected-cake selector.
   - `OrdersPanel` — pending orders with countdown and fulfill actions.
-  - `InfoPanel` — customer satisfaction, current sale price, upgrade-shop
-    placeholder button.
+  - `InfoPanel` — customer satisfaction, current sale price, and a button
+    navigating to the upgrade shop.
 - **`IngredientShopScreen`** — buyable ingredient list showing price, owned
   amount and buy button; navigation back to the kitchen.
+- **`UpgradeShopScreen`** — page selector built from
+  `UpgradeRepository.upgradePages` via `SelectionView`, navigation buttons to
+  the ingredient shop and kitchen, and a horizontally scrolling list of
+  `UpgradeDisplay` cards for the current page. Each card shows the upgrade
+  name, image, level/max, price in cakes, statistic label and change, and a Buy
+  button enabled only when the cake balance covers the price and the upgrade is
+  not maxed. Page selection is kept valid automatically if the derived pages
+  change.
 - **`MenuScreen`** — Play and (on desktop/mobile) Quit buttons.
+
+Shared components include `SelectionView` (wrapped options with selected-option
+highlighting), `FlexWrap`, and `NoIntrinsicHeight` for the shop layouts.
 
 Screens bind to viewmodels with `context.watch` and rebuild specific panels
 using `ListenableBuilder` / `ValueListenableBuilder` over merged notifiers, so
@@ -258,6 +294,7 @@ Theming is custom and image-based:
   the active theme's image map.
 - `AppThemeProvider` is an `InheritedNotifier<ThemeManager>` exposing the
   active `AppTheme` via `AppThemeProvider.of(context)`.
+- `AppPadding` provides `large` and `medium` page padding values.
 - Shared widgets (`ThemableButton`, `ThemableContainer`, `ThemableImage`,
   `ThemableProgressbar`, `ThemableScrollView`, `Background`) read the theme
   instead of hardcoding styles. Images are referenced by string `imageId`
@@ -276,14 +313,21 @@ Theming is custom and image-based:
 
 ## Current Limitations and Extension Points
 
-- **No save/load or persistence** — `Save.dart` only supplies defaults.
-- **Upgrade system not integrated** — domain types and `UpgradeRepository`
-  exist, but there is no default upgrade data, purchase flow, or upgrade shop
-  screen.
+- **No save/load or persistence** — `save.dart` only supplies defaults.
 - **Fixed-tick logic** — the loop computes `dt` but passes the fixed `tickRate`
   to logic; pause/resume relies on cancelling the timer.
+- **Upgrade effects are partially data-driven** — `FasterOvenFunctionality`
+  currently acts as a no-op effect and `OvenRepository` reads the
+  `faster_oven` upgrade directly by ID; its displayed statistic values are
+  hardcoded to the current 100 ms-per-level tuning.
+- **Debug start screen** — `ScreenManager` currently defaults to
+  `upgradeShopScreen`; the intended entry point is `menuScreen`.
 - **Order IDs** are random 5-digit values and could collide.
 - **Adding a new ingredient/cake** requires updating `Save.defaultItems`, the
   image asset list in `AppThemes.names`, and possibly `orderCakeConfigs`.
+- **Adding a new upgrade** requires adding its `Upgrade` entry to
+  `Save.upgrades` (and its `pageId` for the shop page selector); new effect
+  types extend `UpgradeFunctionality` and, if displayed, override
+  `calculateStatistic`.
 - **Adding a new screen** requires a `CakeBakerScreen` value, a case in
   `ScreenHost`, and navigation calls via `ScreenManager.show`.
