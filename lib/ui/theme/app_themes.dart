@@ -199,7 +199,7 @@ class AppThemes {
       satisfactionIconHeight: 48,
       selectionViewMinimumOptionWidth: 360,
     ),
-    padding: AppPadding(large: 16),
+    padding: AppPadding(large: 16, medium: 8),
     typography: AppTypography(
       title: TextStyle(fontSize: 72.0, fontFamily: "VCR OSD MONO", height: 1.0),
       largeBody: TextStyle(

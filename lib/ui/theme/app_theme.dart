@@ -144,8 +144,9 @@ class AppSizes {
 
 class AppPadding {
   final double large;
+  final double medium;
 
-  const AppPadding({required this.large});
+  const AppPadding({required this.large, required this.medium});
 }
 
 class AppTypography {
