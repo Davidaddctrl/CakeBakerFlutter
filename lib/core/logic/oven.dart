@@ -1,6 +1,9 @@
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/oven_state.dart';
+import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
+import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/utils/in_seconds_double.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 
 class Oven {
@@ -50,5 +53,15 @@ class Oven {
         amount: ingredient.amount - (ingredient.cakeRequirements[cakeTier] ?? Decimal.zero)
       );
     }).toList();
+  }
+
+  static (Upgrade, AutoOvenFunctionality)? getAutoOven(List<Upgrade> upgrades) {
+    final upgrade = upgrades.firstWhereOrNull((u) => u.upgradeId == "auto_oven");
+    final functionality = upgrade?.functionality;
+
+    if (upgrade == null || functionality is! AutoOvenFunctionality) {
+      return null;
+    }
+    return (upgrade, functionality);
   }
 }

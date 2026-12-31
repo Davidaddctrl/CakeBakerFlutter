@@ -102,13 +102,10 @@ class CakeBakerLogicController {
 
   void tickAutoOven() {
     if (ovenRepository.getOvenState().currentlyBakingCake != null) return;
-    final autoOven = upgradeRepository
-        .getUpgrades()
-        .firstWhereOrNull((upgrade) => upgrade.upgradeId == "auto_oven");
-    if (autoOven?.level != 1) return;
-    final functionality = autoOven?.functionality is AutoOvenFunctionality ? (autoOven?.functionality as AutoOvenFunctionality?) : null;
-    final enabled = functionality?.enabled ?? false;
-    if (!enabled) return;
+    final result = Oven.getAutoOven(upgradeRepository.getUpgrades());
+    if (result == null) return;
+    final (autoOven, functionality) = result;
+    if (autoOven.level != 1 || !functionality.enabled) return;
 
     bakeCake();
   }
@@ -355,6 +352,16 @@ class CakeBakerLogicController {
         ovenRepository.getOvenState().copyWith(selectedCake: cakeTiers.min),
       );
     }
+  }
+
+  void setAutoOvenEnabled(bool enabled) {
+    final result = Oven.getAutoOven(upgradeRepository.getUpgrades());
+    if (result == null) return;
+    final (autoOven, functionality) = result;
+
+    upgradeRepository.updateUpgrade(
+      autoOven.copyWith(functionality: AutoOvenFunctionality(enabled: enabled)),
+    );
   }
 
   void dispose() {

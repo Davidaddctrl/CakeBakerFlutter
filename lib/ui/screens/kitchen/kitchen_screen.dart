@@ -30,6 +30,8 @@ class KitchenScreen extends StatelessWidget {
     final customerSatisfaction = viewmodel.customerSatisfaction;
     final currentCakeSalePrice = viewmodel.currentCakeSalePrice;
     final ovenBakeTime = viewmodel.ovenBakeTime;
+    final autoOvenEnabled = viewmodel.autoOvenEnabled;
+    final autoOvenUnlocked = viewmodel.autoOvenUnlocked;
     return Background(
       child: Column(
         spacing: theme.spacing.large,
@@ -93,11 +95,18 @@ class KitchenScreen extends StatelessWidget {
                   listenable: Listenable.merge([
                     customerSatisfaction,
                     currentCakeSalePrice,
+                    autoOvenEnabled,
+                    autoOvenUnlocked
                   ]),
                   builder: (context, child) {
                     return InfoPanel(
                       customerSatisfaction: customerSatisfaction.value,
                       currentCakeSalePrice: currentCakeSalePrice.value,
+                      autoOvenEnabled: autoOvenEnabled.value,
+                      autoOvenUnlocked: autoOvenUnlocked.value,
+                      setAutoOvenEnabled: (enabled) {
+                        viewmodel.setAutoOvenEnabled(enabled);
+                      },
                       onNavigateToUpgradeShop: () {
                         screens.show(CakeBakerScreen.upgradeShopScreen);
                       },

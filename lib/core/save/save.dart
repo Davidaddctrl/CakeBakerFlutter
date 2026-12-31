@@ -215,7 +215,7 @@ class Save {
       name: "Money",
       imageId: "money",
       useSmallImage: true,
-      amount: Decimal.parse("100000000"),
+      amount: Decimal.zero,
     ),
   ];
 
@@ -295,7 +295,7 @@ class Save {
       cakeTier: 1,
       level: 0,
       maxLevel: 1,
-      functionality: AutoOvenFunctionality(enabled: true),
+      functionality: AutoOvenFunctionality(enabled: false),
     ),
   ];
 

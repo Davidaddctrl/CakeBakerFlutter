@@ -1,6 +1,7 @@
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_container.dart';
 import 'package:cake_baker/ui/components/themable_image.dart';
+import 'package:cake_baker/ui/components/themable_switch_button.dart';
 import 'package:cake_baker/ui/theme/app_theme_provider.dart';
 import 'package:cake_baker/utils/format.dart';
 import 'package:decimal/decimal.dart';
@@ -9,12 +10,18 @@ import 'package:material_ui/material_ui.dart';
 class InfoPanel extends StatelessWidget {
   final int customerSatisfaction;
   final Decimal currentCakeSalePrice;
+  final bool autoOvenEnabled;
+  final bool autoOvenUnlocked;
+  final void Function(bool) setAutoOvenEnabled;
   final VoidCallback onNavigateToUpgradeShop;
 
   const InfoPanel({
     super.key,
     required this.customerSatisfaction,
     required this.currentCakeSalePrice,
+    required this.autoOvenEnabled,
+    required this.autoOvenUnlocked,
+    required this.setAutoOvenEnabled,
     required this.onNavigateToUpgradeShop,
   });
 
@@ -27,15 +34,15 @@ class InfoPanel extends StatelessWidget {
       upgradeShopImage.image.height.toDouble(),
     );
     final cutOutSize = Size(
-            theme.sizes.largeImageButtonWidth +
-                theme.spacing.medium +
-                theme.buttons.transparent.padding.horizontal,
-            (upgradeShopSize.height /
-                    upgradeShopSize.width *
-                    theme.sizes.largeImageButtonWidth) +
-                theme.buttons.transparent.padding.vertical +
-                theme.spacing.medium,
-          );
+      theme.sizes.largeImageButtonWidth +
+          theme.spacing.medium +
+          theme.buttons.transparent.padding.horizontal,
+      (upgradeShopSize.height /
+              upgradeShopSize.width *
+              theme.sizes.largeImageButtonWidth) +
+          theme.buttons.transparent.padding.vertical +
+          theme.spacing.medium,
+    );
     final customerSatisfactionLevel = (customerSatisfaction.toDouble() / 20.0)
         .ceil();
 
@@ -98,6 +105,26 @@ class InfoPanel extends StatelessWidget {
                     "\$${formatEng(currentCakeSalePrice)}",
                     style: theme.typography.largeBody,
                     textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: theme.spacing.large),
+                  Text(
+                    "Auto Oven",
+                    style: theme.typography.smallBody.merge(
+                      TextStyle(decoration: TextDecoration.underline),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: theme.spacing.medium),
+                  ThemableSwitchButton(
+                    value: autoOvenEnabled,
+                    onText: "On",
+                    offText: "Off",
+                    textStyle: theme.typography.verySmallBody,
+                    enabled: autoOvenUnlocked,
+                    switchButtonTheme: theme.switchButtonTheme,
+                    onClick: (enabled) {
+                      setAutoOvenEnabled(enabled);
+                    },
                   ),
                 ],
               ),

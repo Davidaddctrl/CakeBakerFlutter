@@ -28,6 +28,10 @@ class KitchenViewmodel {
       _controller.ovenRepository.currentCakeSalePrice;
   ValueListenable<Duration> get ovenBakeTime =>
       _controller.ovenRepository.bakeTime;
+  ValueListenable<bool> get autoOvenEnabled =>
+      _controller.ovenRepository.autoOvenEnabled;
+  ValueListenable<bool> get autoOvenUnlocked =>
+      _controller.ovenRepository.autoOvenUnlocked;
 
   void bake() {
     _controller.bakeCake();
@@ -39,5 +43,9 @@ class KitchenViewmodel {
 
   void fulfillOrder(CakeOrder order) {
     _controller.fulfillOrder(order);
+  }
+
+  void setAutoOvenEnabled(bool enabled) {
+    _controller.setAutoOvenEnabled(enabled);
   }
 }

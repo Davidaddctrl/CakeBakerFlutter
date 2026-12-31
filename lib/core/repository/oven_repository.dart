@@ -76,6 +76,26 @@ class OvenRepository {
 
   Duration getBakeTime() => bakeTime.value;
 
+  late final autoOvenEnabled = DerivedValueNotifier<List<Upgrade>, bool>(
+    upgrades,
+        (upgrades) {
+      final result = Oven.getAutoOven(upgrades);
+      if (result == null) return false;
+      final (autoOven, functionality) = result;
+      return functionality.enabled;
+    },
+  );
+
+  late final autoOvenUnlocked = DerivedValueNotifier<List<Upgrade>, bool>(
+    upgrades,
+        (upgrades) {
+      final result = Oven.getAutoOven(upgrades);
+      if (result == null) return false;
+      final (autoOven, functionality) = result;
+      return autoOven.level == 1;
+    },
+  );
+
   void dispose() {
     bakeTime.dispose();
     ovenState.dispose();
