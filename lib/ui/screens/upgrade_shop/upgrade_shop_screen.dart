@@ -54,6 +54,7 @@ class UpgradeShopScreen extends StatelessWidget {
                           final cake = cakes.value[upgrade.cakeTier];
                           return UpgradeDisplay(
                             upgrade: upgrade,
+                            upgradeStatistic: viewmodel.calculateStatistic(upgrade),
                             cakeName: cake?.name ?? "Unknown Cake",
                             cakeAmount: cake?.amount ?? Decimal.zero,
                             onBuy: () {

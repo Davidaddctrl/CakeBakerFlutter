@@ -307,6 +307,8 @@ class CakeBakerLogicController {
     );
     if (upgrade == null) return false;
 
+    if (upgrade.level == upgrade.maxLevel) return false;
+
     final Cake? cake = itemRepository
         .getItems()
         .whereType<Cake>()

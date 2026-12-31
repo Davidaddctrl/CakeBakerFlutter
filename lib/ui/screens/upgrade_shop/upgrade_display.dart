@@ -1,3 +1,4 @@
+import 'package:cake_baker/core/upgrade/statistic/upgrade_statistic.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/components/themable_button.dart';
 import 'package:cake_baker/ui/components/themable_image.dart';
@@ -8,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 class UpgradeDisplay extends StatelessWidget {
   final Upgrade upgrade;
+  final UpgradeStatistic upgradeStatistic;
   final String cakeName;
   final Decimal cakeAmount;
   final VoidCallback onBuy;
@@ -15,6 +17,7 @@ class UpgradeDisplay extends StatelessWidget {
   const UpgradeDisplay({
     super.key,
     required this.upgrade,
+    required this.upgradeStatistic,
     required this.cakeName,
     required this.cakeAmount,
     required this.onBuy,
@@ -56,16 +59,31 @@ class UpgradeDisplay extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: theme.spacing.large),
+            Text(
+              upgradeStatistic.label,
+              style: theme.typography.smallBody,
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: theme.spacing.medium),
+            Text(
+              upgradeStatistic.getChange(
+                theme,
+                upgrade.level == upgrade.maxLevel,
+              ),
+              style: theme.typography.smallBody,
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: theme.spacing.large),
             SizedBox(
               width: 240,
               child: ThemableButton(
                 onPressed: onBuy,
                 buttonTheme: theme.buttons.primaryLargeScaled,
-                enabled: cakeAmount >= upgrade.price,
+                enabled: cakeAmount >= upgrade.price && upgrade.level != upgrade.maxLevel,
                 child: Text("Buy"),
               ),
             ),
-            Spacer(flex: 2)
+            Spacer(flex: 2),
           ],
         ),
       ),
