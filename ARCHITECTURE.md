@@ -230,7 +230,7 @@ The upgrade system is integrated across domain, repository, controller, and UI:
       `OvenRepository`).
     - `AutoOvenFunctionality` — carries an `enabled` flag toggled from the
       kitchen UI; does not change state when purchased.
-    - `DenseItemFunctionality` — reduces an ingredient's per-cake-tier
+    - `DenseIngredientFunctionality` — reduces an ingredient's per-cake-tier
       requirements according to `ingredientId` and
       `requirementDecrementPerCakeTier` (tier → {start level → decrement});
       `executeFunctionality` applies the decrement for the upgrade's current
@@ -251,7 +251,7 @@ The upgrade system is integrated across domain, repository, controller, and UI:
   - `BakeTimeStatistic` — `oldTime` → `newTime` (or just the current time when
     maxed), computed by `FasterOvenFunctionality` from the level.
   - `DecimalChangeStatistic` — decimal `oldDecimal` → `newDecimal` (blank when
-    maxed), used by `DenseItemFunctionality` for ingredient requirements.
+    maxed), used by `DenseIngredientFunctionality` for ingredient requirements.
   `PriceGrowthAndEffectFunctionality` delegates statistics to its effect.
 
 `Save.upgrades` currently defines:
@@ -366,7 +366,7 @@ Theming is custom and image-based:
 - **Upgrade effects are partially data-driven** — `FasterOvenFunctionality`
   acts as a no-op effect and `OvenRepository` reads the `faster_oven` upgrade
   directly by ID; its displayed statistic values are hardcoded to the current
-  100 ms-per-level tuning. `DenseItemFunctionality` mutates ingredient
+  100 ms-per-level tuning. `DenseIngredientFunctionality` mutates ingredient
   requirements directly rather than being derived from upgrade levels, so
   re-applying or resetting levels needs care.
 - **Debug start screen** — `ScreenManager` currently defaults to

@@ -336,10 +336,10 @@ class Save {
       maxLevel: 23,
       functionality:
       PriceGrowthAndEffectFunctionality<
-          DenseItemFunctionality,
+          DenseIngredientFunctionality,
           LinearPriceGrowthFunctionality
       >(
-        effect: DenseItemFunctionality(
+        effect: DenseIngredientFunctionality(
           ingredientId: "egg",
           requirementDecrementPerCakeTier: {
             1: {0: Decimal.parse("0.5"), 8: Decimal.zero},

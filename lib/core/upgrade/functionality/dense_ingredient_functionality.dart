@@ -1,11 +1,11 @@
 part of "upgrade_functionality.dart";
 
-class DenseItemFunctionality
-    extends EffectFunctionality<DenseItemFunctionality> {
+class DenseIngredientFunctionality
+    extends EffectFunctionality<DenseIngredientFunctionality> {
   final String ingredientId;
   final Map<int, Map<int, Decimal>> requirementDecrementPerCakeTier;
 
-  DenseItemFunctionality({
+  DenseIngredientFunctionality({
     required this.ingredientId,
     required this.requirementDecrementPerCakeTier,
   });
@@ -34,7 +34,7 @@ class DenseItemFunctionality
   });
 
   @override
-  (DenseItemFunctionality, Upgrade<U>) executeFunctionality<
+  (DenseIngredientFunctionality, Upgrade<U>) executeFunctionality<
     U extends UpgradeFunctionality<U>
   >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
     final ingredient = controller.itemRepository
