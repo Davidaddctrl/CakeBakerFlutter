@@ -130,6 +130,9 @@ class AppSizes {
   final double orderProgressBarWidth;
   final double satisfactionIconHeight;
   final double selectionViewMinimumOptionWidth;
+  final double upgradeDisplayWidth;
+  final double upgradeDisplayImageHeight;
+  final double upgradeDisplayButtonWidth;
 
   const AppSizes({
     required this.menuButtonWidth,
@@ -144,6 +147,9 @@ class AppSizes {
     required this.orderProgressBarWidth,
     required this.satisfactionIconHeight,
     required this.selectionViewMinimumOptionWidth,
+    required this.upgradeDisplayWidth,
+    required this.upgradeDisplayImageHeight,
+    required this.upgradeDisplayButtonWidth,
   });
 }
 

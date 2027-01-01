@@ -199,6 +199,9 @@ class AppThemes {
       orderProgressBarWidth: 320,
       satisfactionIconHeight: 48,
       selectionViewMinimumOptionWidth: 360,
+      upgradeDisplayWidth: 480,
+      upgradeDisplayImageHeight: 192,
+      upgradeDisplayButtonWidth: 180,
     ),
     padding: AppPadding(large: 16, medium: 8),
     typography: AppTypography(
@@ -276,6 +279,6 @@ class AppThemes {
     imageMap: {},
     backgroundColor: Color.fromRGBO(0, 120, 255, 1.0),
     onBackground: Color.fromRGBO(255, 255, 255, 1.0),
-    selectionViewSelectedOptionColor: Color.fromRGBO(8, 160, 69, 1.0)
+    selectionViewSelectedOptionColor: Color.fromRGBO(8, 160, 69, 1.0),
   );
 }

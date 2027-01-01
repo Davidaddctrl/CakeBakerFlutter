@@ -30,7 +30,7 @@ class UpgradeDisplay extends StatelessWidget {
         ? "Level ${upgrade.level}"
         : "Level ${upgrade.level} / ${upgrade.maxLevel}";
     return SizedBox(
-      width: 480,
+      width: theme.sizes.upgradeDisplayWidth,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: theme.padding.medium),
         child: Column(
@@ -43,7 +43,7 @@ class UpgradeDisplay extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: theme.spacing.large),
-            ThemableImage(upgrade.imageId, height: 192, fit: BoxFit.fitHeight),
+            ThemableImage(upgrade.imageId, height: theme.sizes.upgradeDisplayImageHeight, fit: BoxFit.fitHeight),
             SizedBox(height: theme.spacing.large),
             Text(
               upgrade.level == upgrade.maxLevel ? "Maxed" : levelText,
@@ -78,7 +78,7 @@ class UpgradeDisplay extends StatelessWidget {
             ),
             SizedBox(height: theme.spacing.large),
             SizedBox(
-              width: 240,
+              width: theme.sizes.upgradeDisplayButtonWidth,
               child: ThemableButton(
                 onPressed: onBuy,
                 buttonTheme: theme.buttons.primaryLargeScaled,
