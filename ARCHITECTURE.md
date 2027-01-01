@@ -87,8 +87,12 @@ Aggregates the other repositories:
   - `bakeTime` — derives the oven bake duration from the `faster_oven` upgrade
     level (5 seconds minus 100 ms per level, defaulting to 5 seconds when the
     upgrade is absent).
-  - `autoOvenEnabled` — a separate `ValueNotifier<bool>` tracking whether
-    Auto Oven is unlocked, updated when its upgrade functionality executes.
+  - `autoOvenEnabled` — derived notifier tracking whether the Auto Oven
+    upgrade's `enabled` flag is on.
+  - `autoOvenUnlocked` — derived notifier tracking whether the `auto_oven`
+    upgrade has been purchased (`level == 1`).
+  Both derive from `upgrades` via `Oven.getAutoOven`, which returns the
+  upgrade paired with its `AutoOvenFunctionality` (or `null` if absent).
 - `OrderRepository` — holds `customerSatisfaction`, `orderCakeConfigs`,
   `orders`, `newOrderTimers` (per-tier countdown before an order appears),
   `isFirstOrder`, `randomConfig`, and the derived
@@ -120,8 +124,9 @@ getter/setter methods (used by the controller).
 - `update(dt)` runs, in order:
   1. `tickOven()` — advances baking progress; on completion adds one cake of
      the baked tier to inventory.
-  2. `tickAutoOven()` — when the `auto_oven` upgrade is purchased and the oven
-     is idle, starts baking the selected cake if its ingredients are available.
+  2. `tickAutoOven()` — when the `auto_oven` upgrade is purchased and enabled
+     (`enabled` flag is on) and the oven is idle, starts baking the selected
+     cake if its ingredients are available.
   3. `tickOrderCreationTimers()` — for cakes that exist in inventory and have
      no pending order timer, probabilistically selects a tier and creates a
      wait-time timer (first order has zero wait).
@@ -144,11 +149,15 @@ getter/setter methods (used by the controller).
   `maxLevel`; checks that the cake at the upgrade's `cakeTier` covers its price,
   spends that cake, increments the level, applies the upgrade functionality,
   and writes the updated upgrade back to `UpgradeRepository`.
+- `setAutoOvenEnabled(enabled)` — looks up the `auto_oven` upgrade via
+  `Oven.getAutoOven` and writes it back with `AutoOvenFunctionality(enabled:
+  enabled)`.
 
 Viewmodels expose these as simple methods for their screens:
-`KitchenViewmodel` (`bake`, `setSelectedCake`, `fulfillOrder`, plus getters for
-items, cakes, ingredients, oven state, oven bake time, orders, satisfaction,
-sale price), `IngredientShopViewmodel` (`buyIngredient`, items, ingredients,
+`KitchenViewmodel` (`bake`, `setSelectedCake`, `fulfillOrder`,
+`setAutoOvenEnabled`, plus getters for items, cakes, ingredients, oven state,
+oven bake time, auto oven enabled/unlocked, orders, satisfaction, sale price),
+`IngredientShopViewmodel` (`buyIngredient`, items, ingredients,
 money), and `UpgradeShopViewmodel` (`buyUpgrade`, `setPage`,
 `calculateStatistic`, plus getters for upgrades, items, cakes, pages, and the
 current page).
@@ -216,8 +225,17 @@ The upgrade system is integrated across domain, repository, controller, and UI:
   nullable `maxLevel`, and typed `functionality`. `applyFunctionality(controller)`
   executes the functionality and returns the updated upgrade.
 - `UpgradeFunctionality<T>` — sealed base with part files for:
-  - `EffectFunctionality` — direct gameplay effects (currently
-    `FasterOvenFunctionality` and `AutoOvenFunctionality`).
+  - `EffectFunctionality` — direct gameplay effects:
+    - `FasterOvenFunctionality` — no-op effect (bake time is read directly by
+      `OvenRepository`).
+    - `AutoOvenFunctionality` — carries an `enabled` flag toggled from the
+      kitchen UI; does not change state when purchased.
+    - `DenseItemFunctionality` — reduces an ingredient's per-cake-tier
+      requirements according to `ingredientId` and
+      `requirementDecrementPerCakeTier` (tier → {start level → decrement});
+      `executeFunctionality` applies the decrement for the upgrade's current
+      level to the ingredient and `calculateStatistic` previews it for the next
+      level.
   - `PriceGrowthFunctionality` / `LinearPriceGrowthFunctionality` — price and
     tier progression formulas (`initialCakeTier`, `initialPrice`,
     `priceIncrement`, `levelsPerPriceIncrease`, `cakeTiersForLevels`).
@@ -225,29 +243,41 @@ The upgrade system is integrated across domain, repository, controller, and UI:
 - `executeFunctionality` returns an updated `(functionality, Upgrade)`, with
   composition order documented as level → direct effect → price growth.
 - `calculateStatistic` / `UpgradeStatistic` (`statistic/upgrade_statistic.dart`)
-  describe the stat change shown in the shop: `NoStatistic` (blank) and
-  `BakeTimeStatistic` (`oldTime` → `newTime`, or just the current time when
-  maxed). `FasterOvenFunctionality` computes its bake-time stat from the level;
+  describe the stat change shown in the shop. `getLabel`/`getChange` both
+  receive the `AppTheme` and current `Upgrade`:
+  - `NoStatistic` — blank.
+  - `LockedUnlockedStatistic` — "Locked -> Unlocked" (or "Unlocked" when
+    maxed), used by Auto Oven.
+  - `BakeTimeStatistic` — `oldTime` → `newTime` (or just the current time when
+    maxed), computed by `FasterOvenFunctionality` from the level.
+  - `DecimalChangeStatistic` — decimal `oldDecimal` → `newDecimal` (blank when
+    maxed), used by `DenseItemFunctionality` for ingredient requirements.
   `PriceGrowthAndEffectFunctionality` delegates statistics to its effect.
 
-`Save.upgrades` currently defines `faster_oven` on the `"Oven"` page: level 0,
-max level 45, paid in tier-1 cakes initially, with price growth every 20 levels
-and tier changes at levels 30 and 45. It also defines `auto_oven` on the same
-page as a one-time unlock (max level 1) that automatically bakes the selected
-cake whenever the oven is idle and the ingredients are available.
+`Save.upgrades` currently defines:
+- `faster_oven` on the `"Oven"` page: level 0, max level 45, paid in tier-1
+  cakes initially, with price growth every 20 levels and tier changes at levels
+  30 and 40.
+- `auto_oven` on the `"Oven"` page as a one-time unlock (max level 1) that
+  allows automatically baking the selected cake whenever the oven is idle, the
+  ingredients are available, and the toggle is enabled.
+- `dense_egg` on the `"Egg"` page: max level 23, reduces the egg requirement for
+  cake tiers 1–3 at levels 0/8, 0/16, and 0/24 respectively, with price growth
+  every 12 levels and a tier change at level 15.
+
 `OvenRepository.bakeTime` listens to the upgrade list and responds to the
-`faster_oven` level, while `AutoOvenFunctionality` updates the repository's
-`autoOvenEnabled` notifier when purchased.
+`faster_oven` level, while `OvenRepository.autoOvenEnabled`/`autoOvenUnlocked`
+derive from the `auto_oven` upgrade's functionality flag and level.
 
 ## Persistence / Save Data
 
 There is no real persistence yet. `lib/core/save/save.dart` holds static default
 data:
 
-- `defaultItems` — starting ingredient/cake/money definitions (note the initial
-  money amount is very large, intended for development/testing).
-- `upgrades` — default upgrade definitions (currently `faster_oven` and
-  `auto_oven`).
+- `defaultItems` — starting ingredient/cake/money definitions (initial money is
+  zero).
+- `upgrades` — default upgrade definitions (currently `faster_oven`,
+  `auto_oven`, and `dense_egg`).
 - `orderCakeConfigs` — tuning for tiers 1–3.
 - `randomConfig` — global random weight settings.
 
@@ -269,18 +299,22 @@ between `MenuScreen`, `KitchenScreen`, `IngredientShopScreen`, and
     button, navigation to ingredient shop.
   - `RecipePanel` — recipe requirements and selected-cake selector.
   - `OrdersPanel` — pending orders with countdown and fulfill actions.
-  - `InfoPanel` — customer satisfaction, current sale price, and a button
-    navigating to the upgrade shop.
+  - `InfoPanel` — customer satisfaction, current sale price, an Auto Oven
+    on/off `ThemableSwitchButton` (disabled until `autoOvenUnlocked`, wired to
+    `setAutoOvenEnabled`), and a button navigating to the upgrade shop.
 - **`IngredientShopScreen`** — buyable ingredient list showing price, owned
   amount and buy button; navigation back to the kitchen.
 - **`UpgradeShopScreen`** — page selector built from
   `UpgradeRepository.upgradePages` via `SelectionView`, navigation buttons to
   the ingredient shop and kitchen, and a horizontally scrolling list of
   `UpgradeDisplay` cards for the current page. Each card shows the upgrade
-  name, image, level/max, price in cakes, statistic label and change, and a Buy
-  button enabled only when the cake balance covers the price and the upgrade is
-  not maxed. Page selection is kept valid automatically if the derived pages
-  change.
+  name, image, level/max, price in cakes, statistic label and change (from
+  `UpgradeStatistic.getLabel`/`getChange`), and a Buy button enabled only when
+  the cake balance covers the price and the upgrade is not maxed. Card width,
+  image height, and button width come from `AppSizes.upgradeDisplay*`. Page
+  selection is kept valid automatically if the derived pages change.
+- `OrderItem` displays the single-cake `order.salePrice` (not multiplied by
+  order amount a second time).
 - **`MenuScreen`** — Play and (on desktop/mobile) Quit buttons.
 
 Shared components include `SelectionView` (wrapped options with selected-option
@@ -294,9 +328,10 @@ only affected widgets rebuild on state changes.
 
 Theming is custom and image-based:
 
-- `AppTheme` contains button themes, container themes, spacing, sizes,
-  padding, typography, progress-bar/scrollbar themes, colors, and an
-  `imageMap` of pre-decoded `ui.Image`s.
+- `AppTheme` contains button themes, container themes, switch-button theme,
+  spacing, sizes (including upgrade display dimensions), padding, typography,
+  progress-bar/scrollbar themes, colors, and an `imageMap` of pre-decoded
+  `ui.Image`s.
 - `AppThemes.defaultTheme` defines the default styling values.
 - `ThemeManager` (a `ChangeNotifier`) loads all images listed in
   `AppThemes.defaultBaseImages` asynchronously, decodes them once, and updates
@@ -305,8 +340,11 @@ Theming is custom and image-based:
   active `AppTheme` via `AppThemeProvider.of(context)`.
 - `AppPadding` provides `large` and `medium` page padding values.
 - Shared widgets (`ThemableButton`, `ThemableContainer`, `ThemableImage`,
-  `ThemableProgressbar`, `ThemableScrollView`, `Background`) read the theme
-  instead of hardcoding styles. Images are referenced by string `imageId`
+  `ThemableProgressbar`, `ThemableScrollView`, `ThemableSwitchButton`,
+  `Background`) read the theme instead of hardcoding styles.
+  `ThemableSwitchButton` renders an on/off two-segment switch using
+  `AppSwitchButtonTheme` with enabled/disabled, selected/unselected colors,
+  and hover/pressed/focus overlays. Images are referenced by string `imageId`
   matching asset names in `assets/images/`.
 
 ## Platform and Assets
@@ -326,9 +364,11 @@ Theming is custom and image-based:
 - **Fixed-tick logic** — the loop computes `dt` but passes the fixed `tickRate`
   to logic; pause/resume relies on cancelling the timer.
 - **Upgrade effects are partially data-driven** — `FasterOvenFunctionality`
-  currently acts as a no-op effect and `OvenRepository` reads the
-  `faster_oven` upgrade directly by ID; its displayed statistic values are
-  hardcoded to the current 100 ms-per-level tuning.
+  acts as a no-op effect and `OvenRepository` reads the `faster_oven` upgrade
+  directly by ID; its displayed statistic values are hardcoded to the current
+  100 ms-per-level tuning. `DenseItemFunctionality` mutates ingredient
+  requirements directly rather than being derived from upgrade levels, so
+  re-applying or resetting levels needs care.
 - **Debug start screen** — `ScreenManager` currently defaults to
   `upgradeShopScreen`; the intended entry point is `menuScreen`.
 - **Order IDs** are random 5-digit values and could collide.
