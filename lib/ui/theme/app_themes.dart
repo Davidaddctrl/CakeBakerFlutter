@@ -30,6 +30,7 @@ class AppThemes {
     "face_neutral",
     "face_medium",
     "face_happy",
+    "hamburger"
   ];
 
   static Map<String, ImageThemeData> defaultBaseImages = Map.fromEntries(
@@ -141,6 +142,23 @@ class AppThemes {
           borderRadius: BorderRadiusGeometry.circular(16.0),
         ),
         padding: EdgeInsets.all(8.0),
+        boxConstraints: BoxConstraints(),
+        enabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
+        disabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
+        enabledTextStyle: TextStyle(),
+        disabledTextStyle: TextStyle(),
+        pressedOverlayColor: Colors.black.withValues(alpha: 0.1),
+        hoveredOverlayColor: Colors.black.withValues(alpha: 0.07),
+        focusedOverlayColor: Colors.black.withValues(alpha: 0.07),
+      ),
+      transparentCircular: AppButtonTheme(
+        enabledShape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(32.0),
+        ),
+        disabledShape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(32.0),
+        ),
+        padding: EdgeInsets.all(16.0),
         boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
         disabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),

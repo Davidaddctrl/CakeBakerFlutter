@@ -1,6 +1,8 @@
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/ui/components/background.dart';
 import 'package:cake_baker/ui/components/item_amount_display_row.dart';
+import 'package:cake_baker/ui/components/themable_button.dart';
+import 'package:cake_baker/ui/components/themable_image.dart';
 import 'package:cake_baker/ui/screens/kitchen/info_panel.dart';
 import 'package:cake_baker/ui/screens/kitchen/orders_panel.dart';
 import 'package:cake_baker/ui/screens/kitchen/oven_panel.dart';
@@ -36,7 +38,26 @@ class KitchenScreen extends StatelessWidget {
       child: Column(
         spacing: theme.spacing.large,
         children: [
-          Text("Kitchen", style: theme.typography.title),
+          Stack(
+            children: [
+              Align(
+                alignment: Alignment.topLeft,
+                child: ThemableButton(
+                  onPressed: () => screens.show(CakeBakerScreen.menuScreen),
+                  buttonTheme: theme.buttons.transparentCircular,
+                  child: ThemableImage(
+                    "hamburger",
+                    width: 36,
+                    fit: BoxFit.fitWidth,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: Text("Kitchen", style: theme.typography.title),
+              ),
+            ],
+          ),
           ValueListenableBuilder<List<Item>>(
             valueListenable: viewmodel.items,
             builder: (context, items, child) {
@@ -49,7 +70,11 @@ class KitchenScreen extends StatelessWidget {
               spacing: theme.spacing.medium,
               children: [
                 ListenableBuilder(
-                  listenable: Listenable.merge([ovenState, canBake, ovenBakeTime]),
+                  listenable: Listenable.merge([
+                    ovenState,
+                    canBake,
+                    ovenBakeTime,
+                  ]),
                   builder: (context, child) {
                     return OvenPanel(
                       ovenState: ovenState.value,
@@ -96,7 +121,7 @@ class KitchenScreen extends StatelessWidget {
                     customerSatisfaction,
                     currentCakeSalePrice,
                     autoOvenEnabled,
-                    autoOvenUnlocked
+                    autoOvenUnlocked,
                   ]),
                   builder: (context, child) {
                     return InfoPanel(

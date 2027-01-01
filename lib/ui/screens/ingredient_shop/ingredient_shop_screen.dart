@@ -25,7 +25,26 @@ class IngredientShopScreen extends StatelessWidget {
       child: Column(
         spacing: theme.spacing.large,
         children: [
-          Text("Ingredient Shop", style: theme.typography.title),
+          Stack(
+            children: [
+              Align(
+                alignment: Alignment.topLeft,
+                child: ThemableButton(
+                  onPressed: () => screens.show(CakeBakerScreen.menuScreen),
+                  buttonTheme: theme.buttons.transparentCircular,
+                  child: ThemableImage(
+                    "hamburger",
+                    width: 36,
+                    fit: BoxFit.fitWidth,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: Text("Ingredient Shop", style: theme.typography.title),
+              ),
+            ],
+          ),
           ValueListenableBuilder<List<Item>>(
             valueListenable: viewmodel.items,
             builder: (context, items, child) {

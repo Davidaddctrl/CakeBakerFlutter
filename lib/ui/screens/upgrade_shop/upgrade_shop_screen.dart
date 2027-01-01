@@ -31,7 +31,26 @@ class UpgradeShopScreen extends StatelessWidget {
       child: Column(
         spacing: theme.spacing.large,
         children: [
-          Text("Upgrade Shop", style: theme.typography.title),
+          Stack(
+            children: [
+              Align(
+                alignment: Alignment.topLeft,
+                child: ThemableButton(
+                  onPressed: () => screens.show(CakeBakerScreen.menuScreen),
+                  buttonTheme: theme.buttons.transparentCircular,
+                  child: ThemableImage(
+                    "hamburger",
+                    width: 36,
+                    fit: BoxFit.fitWidth,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: Text("Upgrade Shop", style: theme.typography.title),
+              ),
+            ],
+          ),
           ValueListenableBuilder<List<Item>>(
             valueListenable: viewmodel.items,
             builder: (context, items, child) {
@@ -54,7 +73,9 @@ class UpgradeShopScreen extends StatelessWidget {
                           final cake = cakes.value[upgrade.cakeTier];
                           return UpgradeDisplay(
                             upgrade: upgrade,
-                            upgradeStatistic: viewmodel.calculateStatistic(upgrade),
+                            upgradeStatistic: viewmodel.calculateStatistic(
+                              upgrade,
+                            ),
                             cakeName: cake?.name ?? "Unknown Cake",
                             cakeAmount: cake?.amount ?? Decimal.zero,
                             onBuy: () {

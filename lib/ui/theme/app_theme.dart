@@ -82,12 +82,14 @@ class AppButtonThemes {
   final AppButtonTheme primarySmallScaled;
   final AppButtonTheme secondarySmallScaled;
   final AppButtonTheme transparent;
+  final AppButtonTheme transparentCircular;
 
   const AppButtonThemes({
     required this.primaryLargeScaled,
     required this.primarySmallScaled,
     required this.secondarySmallScaled,
     required this.transparent,
+    required this.transparentCircular
   });
 }
 
