@@ -298,6 +298,34 @@ class Save {
       functionality: AutoOvenFunctionality(enabled: false),
     ),
     Upgrade<PriceGrowthAndEffectFunctionality>(
+      upgradeId: "cheaper_egg",
+      pageId: "Egg",
+      name: "Cheaper Egg",
+      imageId: "egg",
+      price: Decimal.fromInt(1),
+      cakeTier: 1,
+      level: 0,
+      maxLevel: null,
+      functionality:
+      PriceGrowthAndEffectFunctionality<
+          CheaperIngredientFunctionality,
+          LinearPriceGrowthFunctionality
+      >(
+        effect: CheaperIngredientFunctionality(
+          ingredientId: "egg",
+          priceDivisor: Decimal.parse("2"),
+          increaseSlopeDivisor: Decimal.parse("1.75")
+        ),
+        priceGrowth: LinearPriceGrowthFunctionality(
+          initialCakeTier: 1,
+          initialPrice: Decimal.fromInt(1),
+          priceIncrement: Decimal.fromInt(1),
+          levelsPerPriceIncrease: 2,
+          cakeTiersForLevels: {10: 2},
+        ),
+      ),
+    ),
+    Upgrade<PriceGrowthAndEffectFunctionality>(
       upgradeId: "dense_egg",
       pageId: "Egg",
       name: "Dense Egg",
@@ -307,26 +335,26 @@ class Save {
       level: 0,
       maxLevel: 23,
       functionality:
-          PriceGrowthAndEffectFunctionality<
-            DenseItemFunctionality,
-            LinearPriceGrowthFunctionality
-          >(
-            effect: DenseItemFunctionality(
-              ingredientId: "egg",
-              requirementDecrementPerCakeTier: {
-                1: {0: Decimal.parse("0.5"), 8: Decimal.zero},
-                2: {0: Decimal.parse("0.5"), 16: Decimal.zero},
-                3: {0: Decimal.parse("0.5"), 24: Decimal.zero},
-              },
-            ),
-            priceGrowth: LinearPriceGrowthFunctionality(
-              initialCakeTier: 1,
-              initialPrice: Decimal.fromInt(3),
-              priceIncrement: Decimal.fromInt(2),
-              levelsPerPriceIncrease: 12,
-              cakeTiersForLevels: {15: 2},
-            ),
-          ),
+      PriceGrowthAndEffectFunctionality<
+          DenseItemFunctionality,
+          LinearPriceGrowthFunctionality
+      >(
+        effect: DenseItemFunctionality(
+          ingredientId: "egg",
+          requirementDecrementPerCakeTier: {
+            1: {0: Decimal.parse("0.5"), 8: Decimal.zero},
+            2: {0: Decimal.parse("0.5"), 16: Decimal.zero},
+            3: {0: Decimal.parse("0.5"), 24: Decimal.zero},
+          },
+        ),
+        priceGrowth: LinearPriceGrowthFunctionality(
+          initialCakeTier: 1,
+          initialPrice: Decimal.fromInt(3),
+          priceIncrement: Decimal.fromInt(2),
+          levelsPerPriceIncrease: 12,
+          cakeTiersForLevels: {15: 2},
+        ),
+      ),
     ),
   ];
 

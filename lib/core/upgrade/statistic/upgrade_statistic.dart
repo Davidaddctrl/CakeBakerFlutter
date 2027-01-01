@@ -1,5 +1,6 @@
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/theme/app_theme.dart';
+import 'package:cake_baker/utils/format.dart';
 import 'package:decimal/decimal.dart';
 
 sealed class UpgradeStatistic {
@@ -77,5 +78,28 @@ class DecimalChangeStatistic extends UpgradeStatistic {
     return upgrade.maxLevel == upgrade.level
         ? " "
         : "${oldDecimal.toStringAsFixed(1)} -> ${newDecimal.toStringAsFixed(1)}";
+  }
+}
+
+class PriceChangeStatistic extends UpgradeStatistic {
+  final String label;
+  final Decimal oldPrice;
+  final Decimal newPrice;
+
+  const PriceChangeStatistic({
+    required this.label,
+    required this.oldPrice,
+    required this.newPrice,
+  });
+
+  @override
+  String getLabel(AppTheme theme, Upgrade upgrade) {
+    return label;
+  }
+
+  @override
+  String getChange(AppTheme theme, Upgrade upgrade) {
+    if (upgrade.maxLevel == upgrade.level) return formatEng(oldPrice);
+    return "\$${formatEng(oldPrice)} -> \$${formatEng(newPrice)}";
   }
 }
