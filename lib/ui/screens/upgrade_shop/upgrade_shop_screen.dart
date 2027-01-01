@@ -71,10 +71,6 @@ class UpgradeShopScreen extends StatelessWidget {
           ListenableBuilder(
             listenable: Listenable.merge([pages, currentPage]),
             builder: (context, child) {
-              if (pages.value.isNotEmpty &&
-                  !pages.value.contains(currentPage.value)) {
-                viewmodel.setPage(pages.value.first);
-              }
               return IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

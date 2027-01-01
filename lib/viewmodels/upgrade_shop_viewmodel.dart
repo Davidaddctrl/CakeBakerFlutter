@@ -8,7 +8,18 @@ class UpgradeShopViewmodel {
   final CakeBakerLogicController _controller;
   final ValueNotifier<String> _currentPage = ValueNotifier("");
 
-  UpgradeShopViewmodel(this._controller);
+  UpgradeShopViewmodel(this._controller) {
+    final upgradePages = _controller.upgradeRepository.upgradePages;
+    upgradePages.addListener(_ensureSelectedPageExists);
+    _ensureSelectedPageExists();
+  }
+
+  void _ensureSelectedPageExists() {
+    if (pages.value.isNotEmpty &&
+        !pages.value.contains(currentPage.value)) {
+      setPage(pages.value.first);
+    }
+  }
 
   ValueListenable<List<Upgrade>> get upgrades =>
       _controller.upgradeRepository.upgrades;
