@@ -1,7 +1,9 @@
 part of "upgrade_functionality.dart";
 
+@MappableClass(includeCustomMappers: [DecimalMapper()])
 class CheaperIngredientFunctionality
-    extends EffectFunctionality<CheaperIngredientFunctionality> {
+    extends UpgradeFunctionality
+    with CheaperIngredientFunctionalityMappable {
   static const int increaseSlopeDecimalScale = 6;
 
   final String ingredientId;
@@ -43,9 +45,9 @@ class CheaperIngredientFunctionality
   }
 
   @override
-  (CheaperIngredientFunctionality, Upgrade<U>) executeFunctionality<
-    U extends UpgradeFunctionality<U>
-  >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
+  (CheaperIngredientFunctionality, Upgrade) executeFunctionality<
+    U extends UpgradeFunctionality
+  >(Upgrade upgrade, CakeBakerLogicController controller) {
     final ingredient = _findIngredient(controller);
     if (ingredient == null) return (this, upgrade);
 

@@ -1,8 +1,11 @@
 part of "upgrade_functionality.dart";
 
+@MappableClass(includeCustomMappers: [DecimalMapper()])
 class DenseIngredientFunctionality
-    extends EffectFunctionality<DenseIngredientFunctionality> {
+    extends UpgradeFunctionality
+    with DenseIngredientFunctionalityMappable {
   final String ingredientId;
+  @MappableField(hook: IntIntDecimalMapHook())
   final Map<int, Map<int, Decimal>> requirementDecrementPerCakeTier;
 
   DenseIngredientFunctionality({
@@ -34,9 +37,9 @@ class DenseIngredientFunctionality
   });
 
   @override
-  (DenseIngredientFunctionality, Upgrade<U>) executeFunctionality<
-    U extends UpgradeFunctionality<U>
-  >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
+  (DenseIngredientFunctionality, Upgrade) executeFunctionality<
+    U extends UpgradeFunctionality
+  >(Upgrade upgrade, CakeBakerLogicController controller) {
     final ingredient = controller.itemRepository
         .getItems()
         .whereType<Ingredient>()

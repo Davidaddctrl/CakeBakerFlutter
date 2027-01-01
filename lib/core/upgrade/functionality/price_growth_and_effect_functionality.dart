@@ -1,10 +1,12 @@
 part of "upgrade_functionality.dart";
 
+@MappableClass(includeCustomMappers: [DecimalMapper()])
 class PriceGrowthAndEffectFunctionality<
-  E extends EffectFunctionality<E>,
-  P extends PriceGrowthFunctionality<P>
+  E extends UpgradeFunctionality,
+  P extends UpgradeFunctionality
 >
-    extends UpgradeFunctionality<PriceGrowthAndEffectFunctionality<E, P>> {
+    extends UpgradeFunctionality
+    with PriceGrowthAndEffectFunctionalityMappable<E, P> {
   final E effect;
   final P priceGrowth;
 
@@ -14,9 +16,9 @@ class PriceGrowthAndEffectFunctionality<
   });
 
   @override
-  (PriceGrowthAndEffectFunctionality<E, P>, Upgrade<U>) executeFunctionality<
-    U extends UpgradeFunctionality<U>
-  >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
+  (PriceGrowthAndEffectFunctionality<E, P>, Upgrade) executeFunctionality<
+    U extends UpgradeFunctionality
+  >(Upgrade upgrade, CakeBakerLogicController controller) {
     final (newEffectFunctionality, effectUpgrade) = effect.executeFunctionality(
       upgrade,
       controller,
@@ -26,8 +28,8 @@ class PriceGrowthAndEffectFunctionality<
 
     return (
       PriceGrowthAndEffectFunctionality<E, P>(
-        effect: newEffectFunctionality,
-        priceGrowth: newPriceGrowthFunctionality,
+        effect: newEffectFunctionality as E,
+        priceGrowth: newPriceGrowthFunctionality as P,
       ),
       newUpgrade,
     );

@@ -3,7 +3,7 @@ import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart
 import 'package:decimal/decimal.dart';
 
 //Order of functionality application: level, direct effect, price growth
-class Upgrade<T extends UpgradeFunctionality<T>> {
+class Upgrade {
   final String upgradeId;
   final String pageId;
   final String name;
@@ -12,7 +12,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
   final int cakeTier;
   final int level;
   final int? maxLevel;
-  final T functionality;
+  final UpgradeFunctionality functionality;
 
   static const _undefined = Object();
 
@@ -28,7 +28,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
     required this.functionality,
   });
 
-  Upgrade<T> applyFunctionality(CakeBakerLogicController controller) {
+  Upgrade applyFunctionality(CakeBakerLogicController controller) {
     final (newFunctionality, newUpgrade) = functionality.executeFunctionality(
       this,
       controller,
@@ -36,7 +36,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
     return newUpgrade.copyWith(functionality: newFunctionality);
   }
 
-  Upgrade<T> copyWith({
+  Upgrade copyWith({
     String? upgradeId,
     String? pageId,
     String? name,
@@ -45,7 +45,7 @@ class Upgrade<T extends UpgradeFunctionality<T>> {
     int? cakeTier,
     int? level,
     Object? maxLevel = _undefined,
-    T? functionality,
+    UpgradeFunctionality? functionality,
   }) {
     return Upgrade(
       upgradeId: upgradeId ?? this.upgradeId,

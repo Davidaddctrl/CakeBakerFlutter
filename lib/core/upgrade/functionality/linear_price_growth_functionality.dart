@@ -1,11 +1,14 @@
 part of "upgrade_functionality.dart";
 
+@MappableClass(includeCustomMappers: [DecimalMapper()])
 class LinearPriceGrowthFunctionality
-    extends PriceGrowthFunctionality<LinearPriceGrowthFunctionality> {
+    extends UpgradeFunctionality
+    with LinearPriceGrowthFunctionalityMappable {
   final int initialCakeTier;
   final Decimal initialPrice;
   final Decimal priceIncrement;
   final int levelsPerPriceIncrease;
+  @MappableField(hook: IntIntMapHook())
   final Map<int, int> cakeTiersForLevels;
 
   const LinearPriceGrowthFunctionality({
@@ -17,12 +20,12 @@ class LinearPriceGrowthFunctionality
   });
 
   @override
-  (LinearPriceGrowthFunctionality, Upgrade<U>) executeFunctionality<
-  U extends UpgradeFunctionality<U>
-  >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
+  (LinearPriceGrowthFunctionality, Upgrade) executeFunctionality<
+    U extends UpgradeFunctionality
+  >(Upgrade upgrade, CakeBakerLogicController controller) {
     final newPrice =
         initialPrice +
-            priceIncrement * (upgrade.level ~/ levelsPerPriceIncrease).toDecimal();
+        priceIncrement * (upgrade.level ~/ levelsPerPriceIncrease).toDecimal();
     final entriesSorted = cakeTiersForLevels.entries.toList()
       ..sort((a, b) => a.key.compareTo(b.key));
     var newTier = initialCakeTier;

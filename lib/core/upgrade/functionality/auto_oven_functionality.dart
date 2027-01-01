@@ -1,14 +1,16 @@
 part of "upgrade_functionality.dart";
 
-class AutoOvenFunctionality extends EffectFunctionality<AutoOvenFunctionality> {
+@MappableClass(includeCustomMappers: [DecimalMapper()])
+class AutoOvenFunctionality extends UpgradeFunctionality
+    with AutoOvenFunctionalityMappable {
   final bool enabled;
 
   AutoOvenFunctionality({required this.enabled});
 
   @override
-  (AutoOvenFunctionality, Upgrade<U>) executeFunctionality<
-    U extends UpgradeFunctionality<U>
-  >(Upgrade<U> upgrade, CakeBakerLogicController controller) {
+  (AutoOvenFunctionality, Upgrade) executeFunctionality<
+    U extends UpgradeFunctionality
+  >(Upgrade upgrade, CakeBakerLogicController controller) {
     return (this, upgrade);
   }
 

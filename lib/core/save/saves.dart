@@ -273,7 +273,7 @@ class Saves {
     ),
     ovenState: OvenState(selectedCake: 1, ovenProgress: 0),
     upgrades: [
-      Upgrade<PriceGrowthAndEffectFunctionality>(
+      Upgrade(
         upgradeId: "faster_oven",
         pageId: "Oven",
         name: "Faster Oven",
@@ -297,7 +297,7 @@ class Saves {
               ),
             ),
       ),
-      Upgrade<AutoOvenFunctionality>(
+      Upgrade(
         upgradeId: "auto_oven",
         pageId: "Oven",
         name: "Auto Oven",
@@ -308,7 +308,7 @@ class Saves {
         maxLevel: 1,
         functionality: AutoOvenFunctionality(enabled: false),
       ),
-      Upgrade<PriceGrowthAndEffectFunctionality>(
+      Upgrade(
         upgradeId: "cheaper_egg",
         pageId: "Egg",
         name: "Cheaper Egg",
@@ -336,7 +336,7 @@ class Saves {
               ),
             ),
       ),
-      Upgrade<PriceGrowthAndEffectFunctionality>(
+      Upgrade(
         upgradeId: "dense_egg",
         pageId: "Egg",
         name: "Dense Egg",
