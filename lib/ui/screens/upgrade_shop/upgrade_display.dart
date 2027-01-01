@@ -60,7 +60,10 @@ class UpgradeDisplay extends StatelessWidget {
             ),
             SizedBox(height: theme.spacing.large),
             Text(
-              upgradeStatistic.label,
+              upgradeStatistic.getLabel(
+                theme,
+                upgrade,
+              ),
               style: theme.typography.smallBody,
               textAlign: TextAlign.center,
             ),
@@ -68,7 +71,7 @@ class UpgradeDisplay extends StatelessWidget {
             Text(
               upgradeStatistic.getChange(
                 theme,
-                upgrade.level == upgrade.maxLevel,
+                upgrade,
               ),
               style: theme.typography.smallBody,
               textAlign: TextAlign.center,
