@@ -1,3 +1,9 @@
+import 'package:dart_mappable/dart_mappable.dart';
+part "oven_state.mapper.dart";
+
+@MappableClass(
+  generateMethods: GenerateMethods.all & ~GenerateMethods.copy,
+)
 class OvenState {
   final int selectedCake;
   final int? currentlyBakingCake;

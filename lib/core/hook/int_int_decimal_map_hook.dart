@@ -6,12 +6,16 @@ class IntIntDecimalMapHook extends MappingHook {
 
   @override
   Object? beforeEncode(Object? value) {
+    if (value == null) return null;
+
     final map = value as Map<int, Map<int, Decimal>>;
 
     return map.map(
-      (key, value) => MapEntry(
+          (key, value) => MapEntry(
         key.toString(),
-        value.map((key, value) => MapEntry(key.toString(), value.toString())),
+        value.map(
+              (key, value) => MapEntry(key.toString(), value.toString()),
+        ),
       ),
     );
   }

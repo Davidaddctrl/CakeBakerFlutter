@@ -1,9 +1,17 @@
 import 'package:cake_baker/core/cake_baker_controller.dart';
+import 'package:cake_baker/core/mapper/decimal_mapper.dart';
 import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
+import 'package:dart_mappable/dart_mappable.dart';
 import 'package:decimal/decimal.dart';
 
+part "upgrade.mapper.dart";
+
 //Order of functionality application: level, direct effect, price growth
-class Upgrade {
+@MappableClass(
+  includeCustomMappers: [DecimalMapper()],
+  generateMethods: GenerateMethods.all & ~GenerateMethods.copy,
+)
+class Upgrade with UpgradeMappable {
   final String upgradeId;
   final String pageId;
   final String name;

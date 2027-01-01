@@ -1,15 +1,22 @@
+import 'package:cake_baker/core/hook/int_double_map_hook.dart';
+import 'package:cake_baker/core/hook/int_order_cake_config_map_hook.dart';
 import 'package:cake_baker/core/item/item.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/order/order_cake_settings.dart';
 import 'package:cake_baker/core/order/random_config.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
+import 'package:dart_mappable/dart_mappable.dart' hide ItemCopyWith;
+part 'save.mapper.dart';
 
-class Save {
+@MappableClass()
+class Save with SaveMappable {
   final List<Item> items;
   final int customerSatisfaction;
   final bool isFirstOrder;
+  @MappableField(hook: IntDoubleMapHook())
   final Map<int, double> newOrderTimers;
+  @MappableField(hook: IntOrderCakeConfigMapHook())
   final Map<int, OrderCakeConfig> orderCakeConfigs;
   final List<CakeOrder> orders;
   final RandomConfig randomConfig;
@@ -27,28 +34,4 @@ class Save {
     required this.ovenState,
     required this.upgrades,
   });
-  
-  Save copyWith({
-    List<Item>? items,
-    int? customerSatisfaction,
-    bool? isFirstOrder,
-    Map<int, double>? newOrderTimers,
-    Map<int, OrderCakeConfig>? orderCakeConfigs,
-    List<CakeOrder>? orders,
-    RandomConfig? randomConfig,
-    OvenState? ovenState,
-    List<Upgrade>? upgrades,
-  }) {
-    return Save(
-      items: items ?? this.items,
-      customerSatisfaction: customerSatisfaction ?? this.customerSatisfaction,
-      isFirstOrder: isFirstOrder ?? this.isFirstOrder,
-      newOrderTimers: newOrderTimers ?? this.newOrderTimers,
-      orderCakeConfigs: orderCakeConfigs ?? this.orderCakeConfigs,
-      orders: orders ?? this.orders,
-      randomConfig: randomConfig ?? this.randomConfig,
-      ovenState: ovenState ?? this.ovenState,
-      upgrades: upgrades ?? this.upgrades,
-    );
-  } 
 }
