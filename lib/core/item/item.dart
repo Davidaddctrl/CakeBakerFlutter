@@ -1,6 +1,11 @@
+import 'package:cake_baker/core/hook/int_decimal_map_hook.dart';
+import 'package:cake_baker/core/mapper/decimal_mapper.dart';
 import 'package:decimal/decimal.dart';
+import 'package:dart_mappable/dart_mappable.dart';
+part 'item.mapper.dart';
 
-sealed class Item {
+@MappableClass(includeCustomMappers: [DecimalMapper()], discriminatorKey: "type")
+sealed class Item with ItemMappable {
   final String itemId;
   final String name; //TODO: Eventually replace this with nameId
   final String imageId;
@@ -16,16 +21,17 @@ sealed class Item {
   });
 }
 
-final class Ingredient extends Item {
+@MappableClass(includeCustomMappers: [DecimalMapper()], discriminatorValue: "ingredient")
+final class Ingredient extends Item with IngredientMappable {
   final Decimal total;
   final Decimal price;
-  final Decimal? fastPriceGrowthMultiplier;
+  final Decimal fastPriceGrowthMultiplier;
   final Decimal increaseSlope;
   final Decimal increment;
+  @MappableField(hook: IntDecimalMapHook())
   final Map<int, Decimal> cakeSalePriceAccountability;
+  @MappableField(hook: IntDecimalMapHook())
   final Map<int, Decimal> cakeRequirements;
-
-  static const _undefined = Object();
 
   const Ingredient({
     required super.itemId,
@@ -41,43 +47,11 @@ final class Ingredient extends Item {
     required this.cakeSalePriceAccountability,
     required this.cakeRequirements,
   });
-
-  Ingredient copyWith({
-    String? itemId,
-    String? name,
-    String? imageId,
-    bool? useSmallImage,
-    Decimal? amount,
-    Decimal? total,
-    Decimal? price,
-    Object? fastPriceGrowthMultiplier = _undefined,
-    Decimal? increaseSlope,
-    Decimal? increment,
-    Map<int, Decimal>? cakeSalePriceAccountability,
-    Map<int, Decimal>? cakeRequirements,
-  }) {
-    return Ingredient(
-      itemId: itemId ?? this.itemId,
-      name: name ?? this.name,
-      imageId: imageId ?? this.imageId,
-      useSmallImage: useSmallImage ?? this.useSmallImage,
-      amount: amount ?? this.amount,
-      total: total ?? this.total,
-      price: price ?? this.price,
-      fastPriceGrowthMultiplier:
-          identical(fastPriceGrowthMultiplier, _undefined)
-          ? this.fastPriceGrowthMultiplier
-          : fastPriceGrowthMultiplier as Decimal?,
-      increaseSlope: increaseSlope ?? this.increaseSlope,
-      increment: increment ?? this.increment,
-      cakeSalePriceAccountability:
-          cakeSalePriceAccountability ?? this.cakeSalePriceAccountability,
-      cakeRequirements: cakeRequirements ?? this.cakeRequirements,
-    );
-  }
 }
 
-final class Cake extends Item {
+
+@MappableClass(includeCustomMappers: [DecimalMapper()], discriminatorValue: "cake")
+final class Cake extends Item with CakeMappable {
   final int tier;
   final Decimal baseSalePrice;
 
@@ -90,29 +64,11 @@ final class Cake extends Item {
     required this.tier,
     required this.baseSalePrice,
   });
-
-  Cake copyWith({
-    String? itemId,
-    String? name,
-    String? imageId,
-    bool? useSmallImage,
-    Decimal? amount,
-    int? tier,
-    Decimal? baseSalePrice,
-  }) {
-    return Cake(
-      itemId: itemId ?? this.itemId,
-      name: name ?? this.name,
-      imageId: imageId ?? this.imageId,
-      useSmallImage: useSmallImage ?? this.useSmallImage,
-      amount: amount ?? this.amount,
-      tier: tier ?? this.tier,
-      baseSalePrice: baseSalePrice ?? this.baseSalePrice,
-    );
-  }
 }
 
-final class Money extends Item {
+
+@MappableClass(includeCustomMappers: [DecimalMapper()], discriminatorValue: "money")
+final class Money extends Item with MoneyMappable {
   const Money({
     required super.itemId,
     required super.name,
@@ -120,20 +76,4 @@ final class Money extends Item {
     required super.useSmallImage,
     required super.amount,
   });
-
-  Money copyWith({
-    String? itemId,
-    String? name,
-    String? imageId,
-    bool? useSmallImage,
-    Decimal? amount,
-  }) {
-    return Money(
-      itemId: itemId ?? this.itemId,
-      name: name ?? this.name,
-      imageId: imageId ?? this.imageId,
-      useSmallImage: useSmallImage ?? this.useSmallImage,
-      amount: amount ?? this.amount,
-    );
-  }
 }

@@ -1,4 +1,8 @@
-class OrderCakeConfig {
+import 'package:dart_mappable/dart_mappable.dart';
+part 'order_cake_settings.mapper.dart';
+
+@MappableClass()
+class OrderCakeConfig with OrderCakeConfigMappable {
   final double allocatedTimeMax;
   final double allocatedTimeMin;
   final double saleMaxChange;
@@ -24,40 +28,4 @@ class OrderCakeConfig {
     required this.maxUnfulfilledCustomerSatisfaction,
     required this.minUnfulfilledCustomerSatisfaction,
   });
-  
-  OrderCakeConfig copyWith({
-    double? allocatedTimeMax,
-    double? allocatedTimeMin,
-    double? saleMaxChange,
-    double? saleMinChange,
-    int? maxAmount,
-    double? waitTimeMax,
-    double? waitTimeMin,
-    int? maxFulfilledCustomerSatisfaction,
-    int? minFulfilledCustomerSatisfaction,
-    int? maxUnfulfilledCustomerSatisfaction,
-    int? minUnfulfilledCustomerSatisfaction,
-  }) {
-    return OrderCakeConfig(
-      allocatedTimeMax: allocatedTimeMax ?? this.allocatedTimeMax,
-      allocatedTimeMin: allocatedTimeMin ?? this.allocatedTimeMin,
-      saleMaxChange: saleMaxChange ?? this.saleMaxChange,
-      saleMinChange: saleMinChange ?? this.saleMinChange,
-      maxAmount: maxAmount ?? this.maxAmount,
-      waitTimeMax: waitTimeMax ?? this.waitTimeMax,
-      waitTimeMin: waitTimeMin ?? this.waitTimeMin,
-      maxFulfilledCustomerSatisfaction:
-          maxFulfilledCustomerSatisfaction ??
-          this.maxFulfilledCustomerSatisfaction,
-      minFulfilledCustomerSatisfaction:
-          minFulfilledCustomerSatisfaction ??
-          this.minFulfilledCustomerSatisfaction,
-      maxUnfulfilledCustomerSatisfaction:
-          maxUnfulfilledCustomerSatisfaction ??
-          this.maxUnfulfilledCustomerSatisfaction,
-      minUnfulfilledCustomerSatisfaction:
-          minUnfulfilledCustomerSatisfaction ??
-          this.minUnfulfilledCustomerSatisfaction,
-    );
-  } 
 }

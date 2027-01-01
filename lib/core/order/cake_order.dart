@@ -1,6 +1,10 @@
+import 'package:cake_baker/core/mapper/decimal_mapper.dart';
 import 'package:decimal/decimal.dart';
+import 'package:dart_mappable/dart_mappable.dart';
+part 'cake_order.mapper.dart';
 
-class CakeOrder {
+@MappableClass(includeCustomMappers: [DecimalMapper()])
+class CakeOrder with CakeOrderMappable {
   final int cakeTier;
   final int amount;
   final Decimal salePrice;
@@ -16,27 +20,4 @@ class CakeOrder {
     required this.totalTime,
     required this.id,
   });
-  
-  CakeOrder copyWith({
-    int? cakeTier,
-    int? amount,
-    Decimal? salePrice,
-    double? remainingTime,
-    double? totalTime,
-    int? id,
-  }) {
-    return CakeOrder(
-      cakeTier: cakeTier ?? this.cakeTier,
-      amount: amount ?? this.amount,
-      salePrice: salePrice ?? this.salePrice,
-      remainingTime: remainingTime ?? this.remainingTime,
-      totalTime: totalTime ?? this.totalTime,
-      id: id ?? this.id,
-    );
-  }
-
-  @override
-  String toString() {
-    return 'CakeOrder{cakeTier: $cakeTier, amount: $amount, salePrice: $salePrice, remainingTime: $remainingTime, totalTime: $totalTime, id: $id}';
-  }
 }

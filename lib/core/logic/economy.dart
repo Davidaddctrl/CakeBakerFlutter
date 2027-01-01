@@ -32,9 +32,7 @@ class Economy {
     Decimal newTotal = ingredient.total + ingredient.increment;
     Decimal newAmount = ingredient.amount + ingredient.increment;
     Decimal fullIncreaseSlope = ingredient.increaseSlope + Decimal.fromInt(1);
-    Decimal fastPriceIncrease = ingredient.fastPriceGrowthMultiplier != null
-        ? newTotal * ingredient.fastPriceGrowthMultiplier!
-        : Decimal.zero;
+    Decimal fastPriceIncrease = newTotal * ingredient.fastPriceGrowthMultiplier;
 
     return ingredient.copyWith(
       price: ((ingredient.price * fullIncreaseSlope) + fastPriceIncrease).round(

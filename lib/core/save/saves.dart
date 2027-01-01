@@ -40,7 +40,7 @@ class Saves {
         amount: Decimal.parse("4"),
         total: Decimal.zero,
         price: Decimal.parse("75"),
-        fastPriceGrowthMultiplier: null,
+        fastPriceGrowthMultiplier: Decimal.zero,
         increaseSlope: Decimal.parse("0.075"),
         increment: Decimal.one,
         cakeSalePriceAccountability: {

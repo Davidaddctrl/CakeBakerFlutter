@@ -1,4 +1,8 @@
-class RandomConfig {
+import 'package:dart_mappable/dart_mappable.dart';
+part 'random_config.mapper.dart';
+
+@MappableClass()
+class RandomConfig with RandomConfigMappable {
   final double minWeight;
   final double maxWeight;
   final double weightBias;
@@ -8,16 +12,4 @@ class RandomConfig {
     required this.maxWeight,
     required this.weightBias,
   });
-  
-  RandomConfig copyWith({
-    double? minWeight,
-    double? maxWeight,
-    double? weightBias,
-  }) {
-    return RandomConfig(
-      minWeight: minWeight ?? this.minWeight,
-      maxWeight: maxWeight ?? this.maxWeight,
-      weightBias: weightBias ?? this.weightBias,
-    );
-  }  
 }
