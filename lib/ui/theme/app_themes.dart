@@ -57,7 +57,6 @@ class AppThemes {
           side: BorderSide(color: Color.fromRGBO(53, 57, 62, 1.0), width: 8.0),
         ),
         padding: EdgeInsets.all(16.0),
-        boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(8, 160, 69, 1.0),
         disabledContainerColor: Color.fromRGBO(37, 41, 46, 1.0),
         enabledTextStyle: TextStyle(
@@ -86,7 +85,6 @@ class AppThemes {
           side: BorderSide(color: Color.fromRGBO(53, 57, 62, 1.0), width: 4.0),
         ),
         padding: EdgeInsets.all(8.0),
-        boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(8, 160, 69, 1.0),
         disabledContainerColor: Color.fromRGBO(37, 41, 46, 1.0),
         enabledTextStyle: TextStyle(
@@ -115,7 +113,6 @@ class AppThemes {
           side: BorderSide(color: Color.fromRGBO(53, 57, 62, 1.0), width: 6.0),
         ),
         padding: EdgeInsets.fromLTRB(12, 8, 12, 8),
-        boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(246, 255, 153, 1.0),
         disabledContainerColor: Color.fromRGBO(37, 41, 46, 1.0),
         enabledTextStyle: TextStyle(
@@ -142,7 +139,6 @@ class AppThemes {
           borderRadius: BorderRadiusGeometry.circular(16.0),
         ),
         padding: EdgeInsets.all(8.0),
-        boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
         disabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
         enabledTextStyle: TextStyle(),
@@ -159,7 +155,6 @@ class AppThemes {
           borderRadius: BorderRadiusGeometry.circular(32.0),
         ),
         padding: EdgeInsets.all(16.0),
-        boxConstraints: BoxConstraints(),
         enabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
         disabledContainerColor: Color.fromRGBO(0, 0, 0, 0.0),
         enabledTextStyle: TextStyle(),

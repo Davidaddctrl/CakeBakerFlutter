@@ -4,7 +4,6 @@ class AppButtonTheme {
   final RoundedRectangleBorder enabledShape;
   final RoundedRectangleBorder disabledShape;
   final EdgeInsets padding;
-  final BoxConstraints boxConstraints;
   final Color enabledContainerColor;
   final Color disabledContainerColor;
   final TextStyle enabledTextStyle;
@@ -17,7 +16,6 @@ class AppButtonTheme {
     required this.enabledShape,
     required this.disabledShape,
     required this.padding,
-    required this.boxConstraints,
     required this.enabledContainerColor,
     required this.disabledContainerColor,
     required this.enabledTextStyle,
