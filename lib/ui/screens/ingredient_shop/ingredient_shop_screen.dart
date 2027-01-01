@@ -34,7 +34,7 @@ class IngredientShopScreen extends StatelessWidget {
                   buttonTheme: theme.buttons.transparentCircular,
                   child: ThemableImage(
                     "hamburger",
-                    width: 36,
+                    width: theme.sizes.hamburgerButtonWidth,
                     fit: BoxFit.fitWidth,
                   ),
                 ),

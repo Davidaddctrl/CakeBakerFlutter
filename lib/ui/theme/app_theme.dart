@@ -89,7 +89,7 @@ class AppButtonThemes {
     required this.primarySmallScaled,
     required this.secondarySmallScaled,
     required this.transparent,
-    required this.transparentCircular
+    required this.transparentCircular,
   });
 }
 
@@ -135,6 +135,7 @@ class AppSizes {
   final double upgradeDisplayWidth;
   final double upgradeDisplayImageHeight;
   final double upgradeDisplayButtonWidth;
+  final double hamburgerButtonWidth;
 
   const AppSizes({
     required this.menuButtonWidth,
@@ -152,6 +153,7 @@ class AppSizes {
     required this.upgradeDisplayWidth,
     required this.upgradeDisplayImageHeight,
     required this.upgradeDisplayButtonWidth,
+    required this.hamburgerButtonWidth,
   });
 }
 

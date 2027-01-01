@@ -30,7 +30,7 @@ class AppThemes {
     "face_neutral",
     "face_medium",
     "face_happy",
-    "hamburger"
+    "hamburger",
   ];
 
   static Map<String, ImageThemeData> defaultBaseImages = Map.fromEntries(
@@ -220,6 +220,7 @@ class AppThemes {
       upgradeDisplayWidth: 480,
       upgradeDisplayImageHeight: 192,
       upgradeDisplayButtonWidth: 180,
+      hamburgerButtonWidth: 36,
     ),
     padding: AppPadding(large: 16, medium: 8),
     typography: AppTypography(
