@@ -8,6 +8,8 @@ import 'package:cake_baker/core/logic/oven.dart';
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/oven_state.dart';
 import 'package:cake_baker/core/repository/state_repository.dart';
+import 'package:cake_baker/core/save/save.dart';
+import 'package:cake_baker/core/save/saves.dart';
 import 'package:cake_baker/core/upgrade/functionality/upgrade_functionality.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/ui/screens/manager/screen_manager.dart';
@@ -34,6 +36,8 @@ class CakeBakerLogicController {
   bool get isRunning => _timer != null;
 
   CakeBakerLogicController(this.repository, this.screens, this.decimalScale) {
+    loadSave(Saves.defaultSave);
+
     _lifecycleListener = AppLifecycleListener(
       onStateChange: (state) {
         if (state == AppLifecycleState.resumed) {
@@ -364,6 +368,30 @@ class CakeBakerLogicController {
       autoOven.copyWith(functionality: AutoOvenFunctionality(enabled: enabled)),
     );
   }
+
+  void loadSave(Save save) {
+    itemRepository.setItems(save.items);
+    orderRepository.setCustomerSatisfaction(save.customerSatisfaction);
+    orderRepository.setIsFirstOrder(save.isFirstOrder);
+    orderRepository.setNewOrderTimers(save.newOrderTimers);
+    orderRepository.setOrderCakeConfig(save.orderCakeConfigs);
+    orderRepository.setOrders(save.orders);
+    orderRepository.setRandomConfig(save.randomConfig);
+    ovenRepository.updateOvenState(save.ovenState);
+    upgradeRepository.setUpgrades(save.upgrades);
+  }
+
+  void createSave(Save save) => Save(
+    items: itemRepository.getItems(),
+    customerSatisfaction: orderRepository.getCustomerSatisfaction(),
+    isFirstOrder: orderRepository.getIsFirstOrder(),
+    newOrderTimers: orderRepository.getNewOrderTimers(),
+    orderCakeConfigs: orderRepository.getOrderCakeConfig(),
+    orders: orderRepository.getOrders(),
+    randomConfig: orderRepository.getRandomConfig(),
+    ovenState: ovenRepository.getOvenState(),
+    upgrades: upgradeRepository.getUpgrades(),
+  );
 
   void dispose() {
     stop();
