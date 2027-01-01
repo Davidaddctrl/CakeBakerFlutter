@@ -1,20 +1,19 @@
 import 'package:cake_baker/core/order/cake_order.dart';
 import 'package:cake_baker/core/order/order_cake_settings.dart';
 import 'package:cake_baker/core/order/random_config.dart';
-import 'package:cake_baker/core/save/save.dart';
 import 'package:cake_baker/utils/derived_value_notifier.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OrderRepository {
-  final ValueNotifier<int> customerSatisfaction = ValueNotifier(50);
+  final ValueNotifier<int> customerSatisfaction = ValueNotifier(1);
 
   int getCustomerSatisfaction() => customerSatisfaction.value;
   void setCustomerSatisfaction(int satisfaction) =>
       customerSatisfaction.value = satisfaction;
 
   final ValueNotifier<Map<int, OrderCakeConfig>> orderCakeConfigs =
-      ValueNotifier(Save.orderCakeConfigs);
+      ValueNotifier({});
 
   Map<int, OrderCakeConfig> getOrderCakeConfig() => orderCakeConfigs.value;
   OrderCakeConfig? getOrderCakeConfigByTier(int tier) =>
@@ -60,15 +59,13 @@ class OrderRepository {
       newOrderTimers.value = Map.from(newOrderTimers.value)
         ..removeWhere((thisTier, _) => thisTier == tier);
 
-  final ValueNotifier<bool> isFirstOrder = ValueNotifier(true);
+  final ValueNotifier<bool> isFirstOrder = ValueNotifier(false);
 
   bool getIsFirstOrder() => isFirstOrder.value;
   void setIsFirstOrder(bool isFirstOrder) =>
       this.isFirstOrder.value = isFirstOrder;
 
-  final ValueNotifier<RandomConfig> randomConfig = ValueNotifier(
-    Save.randomConfig,
-  );
+  final ValueNotifier<RandomConfig> randomConfig = ValueNotifier(RandomConfig(minWeight: 0, maxWeight: 0, weightBias: 0));
 
   RandomConfig getRandomConfig() => randomConfig.value;
   void setRandomConfig(RandomConfig randomConfig) =>

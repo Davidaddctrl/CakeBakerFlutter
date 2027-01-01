@@ -1,10 +1,9 @@
-import 'package:cake_baker/core/save/save.dart';
 import 'package:cake_baker/core/upgrade/upgrade.dart';
 import 'package:cake_baker/utils/derived_value_notifier.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UpgradeRepository {
-  final ValueNotifier<List<Upgrade>> upgrades = ValueNotifier(Save.upgrades);
+  final ValueNotifier<List<Upgrade>> upgrades = ValueNotifier([]);
   late final DerivedValueNotifier<List<Upgrade>, List<String>> upgradePages =
       DerivedValueNotifier(
         upgrades,

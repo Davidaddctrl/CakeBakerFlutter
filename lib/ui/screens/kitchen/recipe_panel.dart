@@ -24,8 +24,8 @@ class RecipePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = AppThemeProvider.of(context);
-    final maxTier = cakes.keys.max;
-    final minTier = cakes.keys.min;
+    final maxTier = cakes.keys.maxOrNull;
+    final minTier = cakes.keys.minOrNull;
     return Expanded(
       child: ThemableContainer(
         containerTheme: theme.containers.primaryLargeScaled,
@@ -40,20 +40,21 @@ class RecipePanel extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: theme.spacing.large),
-            ...ingredients
-                .map((ingredient) {
-                  final requirement =
-                      ingredient.cakeRequirements[selectedCake] ?? Decimal.zero;
+            if (ingredients.isNotEmpty)
+              ...ingredients
+                  .map((ingredient) {
+                    final requirement =
+                        ingredient.cakeRequirements[selectedCake] ?? Decimal.zero;
 
-                  if (requirement == Decimal.zero) {
-                    return null;
-                  }
+                    if (requirement == Decimal.zero) {
+                      return null;
+                    }
 
-                  final requirementMet = ingredient.amount >= requirement;
+                    final requirementMet = ingredient.amount >= requirement;
 
-                  return CakeRequirementItem(requirement: requirement, requirementMet: requirementMet, ingredientName: ingredient.name);
-                })
-                .nonNulls,
+                    return CakeRequirementItem(requirement: requirement, requirementMet: requirementMet, ingredientName: ingredient.name);
+                  })
+                  .nonNulls,
             Spacer(),
             Row(
               spacing: theme.spacing.medium,
@@ -64,7 +65,7 @@ class RecipePanel extends StatelessWidget {
                       setSelectedCake(selectedCake - 1);
                     },
                     buttonTheme: theme.buttons.primarySmallScaled,
-                    enabled: selectedCake != minTier,
+                    enabled: selectedCake != minTier && minTier != null,
                     child: Text("Previous"),
                   ),
                 ),
@@ -74,7 +75,7 @@ class RecipePanel extends StatelessWidget {
                       setSelectedCake(selectedCake + 1);
                     },
                     buttonTheme: theme.buttons.primarySmallScaled,
-                    enabled: selectedCake != maxTier,
+                    enabled: selectedCake != maxTier && maxTier != null,
                     child: Text("Next"),
                   ),
                 ),

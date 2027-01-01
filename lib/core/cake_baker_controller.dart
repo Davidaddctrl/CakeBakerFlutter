@@ -343,6 +343,7 @@ class CakeBakerLogicController {
         return cake.tier;
       },
     ).toList();
+    if (cakeTiers.minOrNull == null) return;
     if (cakeTiers.min <= cakeTier && cakeTier <= cakeTiers.max) {
       ovenRepository.updateOvenState(
         ovenRepository.getOvenState().copyWith(selectedCake: cakeTier),
